@@ -6,8 +6,15 @@
     <description>Recent content in AI on Notes from the digital underground by Lngnmn</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Sat, 28 Nov 2026 17:34:26 +0545</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 08:52:35 +0545</lastBuildDate>
     <atom:link href="https://lngnmn2.github.io/categories/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>P != NP</title>
+      <link>https://lngnmn2.github.io/articles/p-np/</link>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 +0545</pubDate>
+      <guid>https://lngnmn2.github.io/articles/p-np/</guid>
+      <description>&lt;p&gt;Let&amp;rsquo;s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle &amp;ndash; structure dominates everything, but it has to actually exist &amp;ndash; it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be &amp;ldquo;invoked&amp;rdquo; is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are &amp;ldquo;complete&amp;rdquo; in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual &amp;ldquo;intrinsic structure&amp;rdquo; (the order is actually different &amp;ndash; the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure &amp;ndash; not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this &amp;ndash; what has been actually observed (known) &amp;ndash; an additional correct (actual, capturing what actually is) information is available &amp;ndash; determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Several Orders Of Magnitude</title>
       <link>https://lngnmn2.github.io/articles/several-orders-of-magnitude/</link>

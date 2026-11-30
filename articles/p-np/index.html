@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>P != NP | Notes from the digital underground by Lngnmn</title>
+<meta name="keywords" content="FP, LLM, AI, bullshit">
+<meta name="description" content="Let&rsquo;s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle &ndash; structure dominates everything, but it has to actually exist &ndash; it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be &ldquo;invoked&rdquo; is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are &ldquo;complete&rdquo; in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual &ldquo;intrinsic structure&rdquo; (the order is actually different &ndash; the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure &ndash; not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this &ndash; what has been actually observed (known) &ndash; an additional correct (actual, capturing what actually is) information is available &ndash; determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.">
+<meta name="author" content="lngnmn2@yahoo.com">
+<link rel="canonical" href="https://lngnmn2.github.io/articles/p-np/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
+<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/p-np/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300&display=swap" rel="stylesheet">
+<style>
+font-family: 'Noto Serif', serif;
+font-family: 'Noto Sans', sans-serif;
+font-family: 'Source Code Pro', monospace;
+</style>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><meta property="og:url" content="https://lngnmn2.github.io/articles/p-np/">
+  <meta property="og:site_name" content="Notes from the digital underground by Lngnmn">
+  <meta property="og:title" content="P != NP">
+  <meta property="og:description" content="Let’s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle – structure dominates everything, but it has to actually exist – it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be “invoked” is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are “complete” in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual “intrinsic structure” (the order is actually different – the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure – not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this – what has been actually observed (known) – an additional correct (actual, capturing what actually is) information is available – determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="articles">
+    <meta property="article:published_time" content="2026-11-30T00:00:00+05:45">
+    <meta property="article:modified_time" content="2026-11-30T08:52:35+05:45">
+    <meta property="article:tag" content="FP">
+    <meta property="article:tag" content="LLM">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="Bullshit">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="P != NP">
+  <meta name="twitter:description" content="Let’s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle – structure dominates everything, but it has to actually exist – it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be “invoked” is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are “complete” in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual “intrinsic structure” (the order is actually different – the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure – not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this – what has been actually observed (known) – an additional correct (actual, capturing what actually is) information is available – determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Articles",
+      "item": "https://lngnmn2.github.io/articles/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "P != NP",
+      "item": "https://lngnmn2.github.io/articles/p-np/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "P != NP",
+  "name": "P != NP",
+  "description": "Let\u0026rsquo;s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle \u0026ndash; structure dominates everything, but it has to actually exist \u0026ndash; it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be \u0026ldquo;invoked\u0026rdquo; is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are \u0026ldquo;complete\u0026rdquo; in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual \u0026ldquo;intrinsic structure\u0026rdquo; (the order is actually different \u0026ndash; the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure \u0026ndash; not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this \u0026ndash; what has been actually observed (known) \u0026ndash; an additional correct (actual, capturing what actually is) information is available \u0026ndash; determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.\n",
+  "keywords": [
+    "FP", "LLM", "AI", "bullshit"
+  ],
+  "articleBody": "Let’s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle – structure dominates everything, but it has to actually exist – it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be “invoked” is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are “complete” in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual “intrinsic structure” (the order is actually different – the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure – not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this – what has been actually observed (known) – an additional correct (actual, capturing what actually is) information is available – determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.\nSo the current shitshow is that modern day “sorcerers” invoke the “spells” which are not just inapplicable in principle, they are just showing off that they now the names of the spells, they cannot even actually cast away (apply).\nTake a canonical simplest example of each class of problems (determined and classified by how much is known [and actually present] about the actual structure) and then apply your methods and show the result? No? why no? It does not applicable in all contexts?\nBasically, what we have now is all the prehistoric magical bullshitting, amplified by the very powerful slop generators, which produce way stronger cognitive illusion what people with abstract magic signs drawn on some surface, accompanied by an emotional babbling.\nNo, P is never equal to NP. To have a polynomial times you have to have more of particular structure (information, actual arrangement), and once that structure has been observed, this is no more an NP problem.\nSo, please, kindly fuck off with all your virtue-signalling bullshit. Your whole era of sophisticated sectarian bullshitting is hopefully over.\nAnd no, some Lean “proof” that checks never show the absence of errors in Lean itself. The errors are of the very special kind – an application of what has not been shown yet to be inapplicable, or of losing the context or using the wrong context. The slop itself is full of subtle errors by definition and is not even worth checking.\nAnd the last, most infallible principle – nothing that requires a hundred+ page symbolic “proof” is real in principle.\nOn the practical side, if something has assumed to be “random” and it turns out has some more structure, that is the fault of observation (there is no such thing as “random” in this universe, after all – the actual causality is way to complex and cannot be traced by an external observer) and when some cryptographic algorithm implementation has become vulnerable because the original assumptions about “randomness” or having no more structure in the data turned out to be false, this is absolutely not the reason to claim that P = NP.\n",
+  "wordCount" : "744",
+  "inLanguage": "en",
+  "datePublished": "2026-11-30T00:00:00+05:45",
+  "dateModified": "2026-11-30T08:52:35+05:45",
+  "author":[{
+    "@type": "Person",
+    "name": "lngnmn2@yahoo.com"
+  }],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lngnmn2.github.io/articles/p-np/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Notes from the digital underground by Lngnmn",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lngnmn2.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://lngnmn2.github.io/" accesskey="h" title="Notes from the digital underground by Lngnmn (Alt + H)">Notes from the digital underground by Lngnmn</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://lngnmn2.github.io/about/" title="About me.">
+                    <span>About me.</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      P != NP
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-11-30 00:00:00 +0545 +0545'>November 30, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p>Let&rsquo;s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle &ndash; structure dominates everything, but it has to actually exist &ndash; it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be &ldquo;invoked&rdquo; is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are &ldquo;complete&rdquo; in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual &ldquo;intrinsic structure&rdquo; (the order is actually different &ndash; the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure &ndash; not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this &ndash; what has been actually observed (known) &ndash; an additional correct (actual, capturing what actually is) information is available &ndash; determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.</p>
+<p>So the current shitshow is that modern day &ldquo;sorcerers&rdquo; invoke the &ldquo;spells&rdquo; which are not just inapplicable in principle, they are just showing off that they now the names of the spells, they cannot even actually cast away (apply).</p>
+<p>Take a canonical simplest example of each class of problems (determined and classified by how much is known [and actually present] about the actual structure) and then apply your methods and show the result? No? why no? It does not applicable in all contexts?</p>
+<p>Basically, what we have now is all the prehistoric magical bullshitting, amplified by the very powerful slop generators, which produce way stronger cognitive illusion what people with abstract magic signs drawn on some  surface, accompanied by an emotional babbling.</p>
+<p>No, P is never equal to NP. To have a polynomial times you have to have more of particular structure (information, actual arrangement), and once that structure has been observed, this is no more an NP problem.</p>
+<p>So, please, kindly fuck off with all your virtue-signalling bullshit. Your whole era of sophisticated sectarian bullshitting is hopefully over.</p>
+<p>And no, some Lean &ldquo;proof&rdquo; that checks never show the absence of errors in Lean itself. The errors are of the very special kind &ndash; an application of what has not been shown yet to be inapplicable, or of  losing the context or using the wrong context.  The slop itself is full of subtle errors by definition and is not even worth checking.</p>
+<p>And the last, most infallible principle &ndash; nothing that requires a hundred+ page symbolic &ldquo;proof&rdquo; is real in principle.</p>
+<p>On the practical side, if something has assumed to be &ldquo;random&rdquo; and it turns out has some more structure, that is the fault of observation (there is no such thing as &ldquo;random&rdquo; in this universe, after all &ndash; the actual causality is way to complex and cannot be traced by an external observer) and when some cryptographic algorithm <em>implementation</em> has become vulnerable because the original assumptions about &ldquo;randomness&rdquo; or having no more structure in the data turned out to be false, this is absolutely not the reason to claim that P = NP.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lngnmn2.github.io/tags/fp/">FP</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/llm/">LLM</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/ai/">AI</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/bullshit/">Bullshit</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lngnmn2.github.io/">Notes from the digital underground by Lngnmn</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    window.onscroll = function () {
+        const scrollThreshold = window.innerHeight;
+        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
+            toplink.classList.remove("hidden");
+        } else {
+            toplink.classList.add("hidden");
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
