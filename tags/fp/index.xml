@@ -6,8 +6,18 @@
     <description>Recent content in FP on Notes from the digital underground by Lngnmn</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 30 Nov 2026 08:52:35 +0545</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 08:59:58 +0545</lastBuildDate>
     <atom:link href="https://lngnmn2.github.io/tags/fp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The Post Quantum Meme NSA Advise</title>
+      <link>https://lngnmn2.github.io/articles/the-posy-quantum-meme-nsa-advise/</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0545</pubDate>
+      <guid>https://lngnmn2.github.io/articles/the-posy-quantum-meme-nsa-advise/</guid>
+      <description>&lt;p&gt;The shit finally hit the fan, and  literally everyone, even the governments and the AI meme stock traders are trying to take advantage, while it lasts, by throwing even more.&lt;/p&gt;
+&lt;p&gt;So, the actual problem is this:&lt;/p&gt;
+&lt;p&gt;The so called &lt;code&gt;Ed25519&lt;/code&gt; scheme uses a sophisticated, multi-state a one-way operation in a finite algebraic group. Every sub-operation is well-understood and  has been mathematically justified.&lt;/p&gt;
+&lt;p&gt;Shor&amp;rsquo;s algorithm exploits the periodic structure of that same operation, using a FFT-like  calculations.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>P != NP</title>
       <link>https://lngnmn2.github.io/articles/p-np/</link>
