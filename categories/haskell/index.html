@@ -2,22 +2,18 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Haskell | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="">
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="https://lngnmn2.github.io/categories/haskell/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://lngnmn2.github.io/categories/haskell/index.xml" title="rss">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/categories/haskell/">
 <noscript>
@@ -142,7 +138,7 @@ font-family: 'Source Code Pro', monospace;
   </div>
   <footer class="entry-footer">
 
-<span title='2025-01-26 00:00:00 +0545 +0545'>January 26, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
+<span title='2025-01-26T00:00:00+05:45'>January 26, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
   <a class="entry-link" aria-label="post link to Haskell and a LLM" href="https://lngnmn2.github.io/articles/haskell-llm/"></a>
 </article>
 
@@ -157,7 +153,7 @@ Type-level reasoning A function application - corresponds to /Modus Ponens/ A sp
   </div>
   <footer class="entry-footer">
 
-<span title='2024-05-27 00:00:00 +0545 +0545'>May 27, 2024</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
+<span title='2024-05-27T00:00:00+05:45'>May 27, 2024</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
   <a class="entry-link" aria-label="post link to Vedanta" href="https://lngnmn2.github.io/articles/vedanta/"></a>
 </article>
 
@@ -173,7 +169,7 @@ Have you ever seen that kind of device in some chemical and physics labs – a g
   </div>
   <footer class="entry-footer">
 
-<span title='2024-05-04 00:00:00 +0545 +0545'>May 4, 2024</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
+<span title='2024-05-04T00:00:00+05:45'>May 4, 2024</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
   <a class="entry-link" aria-label="post link to Why monads?" href="https://lngnmn2.github.io/articles/why-monads/"></a>
 </article>
     </main>
@@ -206,22 +202,38 @@ Have you ever seen that kind of device in some chemical and physics labs – a g
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -233,14 +245,20 @@ Have you ever seen that kind of device in some chemical and physics labs – a g
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

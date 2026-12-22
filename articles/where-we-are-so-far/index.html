@@ -2,24 +2,20 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Where We Are So Far | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="AI, LLM, bullshit">
 <meta name="description" content="So, it feels like it&rsquo;s time to write again, to see where we actually are at.
 Recently there were two big events related to the LLMs. First one is the &ldquo;discovery&rdquo; of a counter-example for the famous conjuncture (and the large blog post by Terence Tao, that he could have discovered it too, LOL).
 Another one was the &ldquo;hack&rdquo; of bitcoin &ldquo;hardware&rdquo; wallets, not the hack itself (it is rather &ldquo;simple&rdquo;) but the fact that, allegedly, an LLM with a given prompt like &ldquo;find a security weakness in this code&rdquo; (not even a &ldquo;vulnerability&rdquo;)  have managed to find the exact RNG bug (reduction of the entropy size form the &ldquo;safe&rdquo; 128 bits from a hardware RNG to a &ldquo;weak&rdquo; 40 bits of flawed software RNG, so the attackers are just brute-forcing the 40bit &ldquo;state space&rdquo; and find the keys).">
 <meta name="author" content="lngnmn2@yahoo.com">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/where-we-are-so-far/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/where-we-are-so-far/">
 <noscript>
     <style>
@@ -200,7 +196,7 @@ Another one was the “hack” of bitcoin “hardware” wallets, not the hack i
     </h1>
     <div class="post-meta">
 
-<span title='2026-08-11 00:00:00 +0545 +0545'>August 11, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+<span title='2026-08-11T00:00:00+05:45'>August 11, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
 
 </div>
   </header> 
@@ -264,22 +260,38 @@ Another one was the “hack” of bitcoin “hardware” wallets, not the hack i
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -291,14 +303,20 @@ Another one was the “hack” of bitcoin “hardware” wallets, not the hack i
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

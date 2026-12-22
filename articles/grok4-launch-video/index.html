@@ -2,27 +2,28 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Grok4 launch video | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="LLM">
 <meta name="description" content="So I watched some. The launch video I mean. Closed the frame when they began that &ldquo;voice&rdquo; thing.
 The PhD. level across all subjects is just a meme. I can easily be shown by asking the question that require a beyond memorizing textbooks reasoning.
 I don&rsquo;t want to &ldquo;register&rdquo; for &ldquo;Grok4&rdquo;, but here are some example problems which will break the &ldquo;PhD level&rdquo; meme.
 
 
-A recursive functions in, say, Ocaml, or  Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is  very basic stuff, which all &ldquo;PhDs&rdquo; have to know. The inner lambda with an extra argument, and the  &ldquo;trampoline&rdquo;  is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .">
+A recursive functions in, say, Ocaml, or  Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is  very basic stuff, which all &ldquo;PhDs&rdquo; have to know. The inner lambda with an extra argument, and the  &ldquo;trampoline&rdquo;  is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .
+
+
+In Rust there is a well-known and well-understood simple problem with borrow_mut of some struct  as a whole and then trying to compute something with individual fields, within a backward_fn closure in a classic a-la Karpathy micrograd toy engine. The issue is that one has to either use more inderection (for each individual slot which can be potentially updated during backprop), or, as an idiomatic solution, to wrap borrow_mut().val = in setters, which will only live just enough to do an assignment, and to chain these &ldquo;setters&rdquo; to implicitly serialize the mutable borrows within any higher-level function. The model will fail to &ldquo;recognize&rdquo; such simple issue.
+
+">
 <meta name="author" content="&amp;lt;lngnmn2@yahoo.com&amp;gt;">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/grok4-launch-video/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/grok4-launch-video/">
 <noscript>
     <style>
@@ -86,7 +87,8 @@ font-family: 'Source Code Pro', monospace;
   <meta property="og:description" content="So I watched some. The launch video I mean. Closed the frame when they began that “voice” thing.
 The PhD. level across all subjects is just a meme. I can easily be shown by asking the question that require a beyond memorizing textbooks reasoning.
 I don’t want to “register” for “Grok4”, but here are some example problems which will break the “PhD level” meme.
-A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all “PhDs” have to know. The inner lambda with an extra argument, and the “trampoline” is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .">
+A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all “PhDs” have to know. The inner lambda with an extra argument, and the “trampoline” is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .
+In Rust there is a well-known and well-understood simple problem with borrow_mut of some struct as a whole and then trying to compute something with individual fields, within a backward_fn closure in a classic a-la Karpathy micrograd toy engine. The issue is that one has to either use more inderection (for each individual slot which can be potentially updated during backprop), or, as an idiomatic solution, to wrap borrow_mut().val = in setters, which will only live just enough to do an assignment, and to chain these “setters” to implicitly serialize the mutable borrows within any higher-level function. The model will fail to “recognize” such simple issue.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="articles">
@@ -99,7 +101,8 @@ A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning th
   <meta name="twitter:description" content="So I watched some. The launch video I mean. Closed the frame when they began that “voice” thing.
 The PhD. level across all subjects is just a meme. I can easily be shown by asking the question that require a beyond memorizing textbooks reasoning.
 I don’t want to “register” for “Grok4”, but here are some example problems which will break the “PhD level” meme.
-A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all “PhDs” have to know. The inner lambda with an extra argument, and the “trampoline” is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .">
+A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all “PhDs” have to know. The inner lambda with an extra argument, and the “trampoline” is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .
+In Rust there is a well-known and well-understood simple problem with borrow_mut of some struct as a whole and then trying to compute something with individual fields, within a backward_fn closure in a classic a-la Karpathy micrograd toy engine. The issue is that one has to either use more inderection (for each individual slot which can be potentially updated during backprop), or, as an idiomatic solution, to wrap borrow_mut().val = in setters, which will only live just enough to do an assignment, and to chain these “setters” to implicitly serialize the mutable borrows within any higher-level function. The model will fail to “recognize” such simple issue.">
 
 
 <script type="application/ld+json">
@@ -128,7 +131,7 @@ A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning th
   "@type": "BlogPosting",
   "headline": "Grok4 launch video",
   "name": "Grok4 launch video",
-  "description": "So I watched some. The launch video I mean. Closed the frame when they began that \u0026ldquo;voice\u0026rdquo; thing.\nThe PhD. level across all subjects is just a meme. I can easily be shown by asking the question that require a beyond memorizing textbooks reasoning.\nI don\u0026rsquo;t want to \u0026ldquo;register\u0026rdquo; for \u0026ldquo;Grok4\u0026rdquo;, but here are some example problems which will break the \u0026ldquo;PhD level\u0026rdquo; meme.\nA recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all \u0026ldquo;PhDs\u0026rdquo; have to know. The inner lambda with an extra argument, and the \u0026ldquo;trampoline\u0026rdquo; is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .\n",
+  "description": "So I watched some. The launch video I mean. Closed the frame when they began that \u0026ldquo;voice\u0026rdquo; thing.\nThe PhD. level across all subjects is just a meme. I can easily be shown by asking the question that require a beyond memorizing textbooks reasoning.\nI don\u0026rsquo;t want to \u0026ldquo;register\u0026rdquo; for \u0026ldquo;Grok4\u0026rdquo;, but here are some example problems which will break the \u0026ldquo;PhD level\u0026rdquo; meme.\nA recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all \u0026ldquo;PhDs\u0026rdquo; have to know. The inner lambda with an extra argument, and the \u0026ldquo;trampoline\u0026rdquo; is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .\nIn Rust there is a well-known and well-understood simple problem with borrow_mut of some struct as a whole and then trying to compute something with individual fields, within a backward_fn closure in a classic a-la Karpathy micrograd toy engine. The issue is that one has to either use more inderection (for each individual slot which can be potentially updated during backprop), or, as an idiomatic solution, to wrap borrow_mut().val = in setters, which will only live just enough to do an assignment, and to chain these \u0026ldquo;setters\u0026rdquo; to implicitly serialize the mutable borrows within any higher-level function. The model will fail to \u0026ldquo;recognize\u0026rdquo; such simple issue.\n",
   "keywords": [
     "LLM"
   ],
@@ -203,7 +206,7 @@ A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning th
     </h1>
     <div class="post-meta">
 
-<span title='2025-07-10 00:00:00 +0545 +0545'>July 10, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span>
+<span title='2025-07-10T00:00:00+05:45'>July 10, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span>
 
 </div>
   </header> 
@@ -262,22 +265,38 @@ A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning th
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -289,14 +308,20 @@ A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning th
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

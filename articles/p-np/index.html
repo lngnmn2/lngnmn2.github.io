@@ -2,22 +2,18 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>P != NP | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="FP, LLM, AI, bullshit">
 <meta name="description" content="Let&rsquo;s talk about that P=NP nonsense from the first principles, by building up a set of infallible steps from proper definitions. The enormous amount of bullshitting around these concepts is due to the fact that most of the notions involved are ill-defined and the invoked conceptual frameworks are simply not applicable in all contexts, and that which context we are in is the actual and the hardest problem. Here is the most fundamental principle &ndash; structure dominates everything, but it has to actually exist &ndash; it has to be actually observed, even partially, not being merely assumed or superimposed. From this principle everything follows: what can be &ldquo;invoked&rdquo; is fully determined by the context, and the context is exactly how much has been observed (known) about the actual structure that actually is,not just imagined. The main instances are well-known and well-understood and are &ldquo;complete&rdquo; in a sense that there is nothing more to clarify or add or take away. When we have a linear structure (ordering) there is no other way but to observe all the elements one by one, so the linear time of any algorithm. If and only if there are more actual &ldquo;intrinsic structure&rdquo; (the order is actually different &ndash; the elements are actually already pre-ordered (sorted) or can be sorted, ordered by an external process) then this is already fundamentally different structure &ndash; not a linear ordering, of which we know nothing else, but a pre-sorted linear arrangement with a particular relation that holds for any two adjacent elements, or for any two elements, such that one has been observed prior to the other. The notion of being observed prior (or at once) are fundamental to reality as it is, and mathematics has to take it into account. So, the principle is this &ndash; what has been actually observed (known) &ndash; an additional correct (actual, capturing what actually is) information is available &ndash; determines what is applicable (can be computed). if nothing else is known (observed and actually is prior to it), then no assumptions can be made and no algorithm (procedure) is applicable. If something else is known (observed, information is available) in addition to what has been observed, then this a fundamentally different kind of a problem and claiming that it belongs to the same class (or kind) is just false, plain and simple.">
 <meta name="author" content="lngnmn2@yahoo.com">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/p-np/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/p-np/">
 <noscript>
     <style>
@@ -195,7 +191,7 @@ font-family: 'Source Code Pro', monospace;
     </h1>
     <div class="post-meta">
 
-<span title='2026-11-30 00:00:00 +0545 +0545'>November 30, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+<span title='2026-11-30T00:00:00+05:45'>November 30, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
 
 </div>
   </header> 
@@ -251,22 +247,38 @@ font-family: 'Source Code Pro', monospace;
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -278,14 +290,20 @@ font-family: 'Source Code Pro', monospace;
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

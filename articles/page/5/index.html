@@ -2,22 +2,18 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Articles | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="">
 <meta name="description" content="Articles - Notes from the digital underground by Lngnmn">
 <meta name="author" content="">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" type="application/rss+xml" href="https://lngnmn2.github.io/articles/index.xml" title="rss">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/">
 <noscript>
@@ -147,6 +143,21 @@ font-family: 'Source Code Pro', monospace;
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Appearing Of Being Productive
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>This is how things work: you, being a “literally who?” nobody, wrote approximately 13 pages of titles of articles, about exactly how and why the current incarnation of AI is only an appearance of “intelligence” and a textbook cognitive illusion, and then some fuck wrote a single blog post and got all the fucking HN top page and what not. Life is harsh, competition for being [recognized as] “smart” is throat cutting, you know.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2026-05-07T00:00:00+05:45'>May 7, 2026</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
+  <a class="entry-link" aria-label="post link to Appearing Of Being Productive" href="https://lngnmn2.github.io/articles/appearing-to-be-productive/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">The Ordinary Day Of a…
     </h2>
   </header>
@@ -158,7 +169,7 @@ https://arkaung.github.io/interactive-turboquant/ – I have seen this shit befo
   </div>
   <footer class="entry-footer">
 
-<span title='2026-04-27 00:00:00 +0545 +0545'>April 27, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-04-27T00:00:00+05:45'>April 27, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to The Ordinary Day Of a…" href="https://lngnmn2.github.io/articles/the-ordinary-day-of-a/"></a>
 </article>
 
@@ -171,11 +182,43 @@ https://arkaung.github.io/interactive-turboquant/ – I have seen this shit befo
     <p>There is a morning conversation with the most powerful free-tier LLM.
 Let’s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.
 First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.
+Ethereum is, by definition, a PHP of blockchain technology.
+The most stupid thing is the decision to use imperative languages for so-called smart contracts. This is major degeneracy by uneducated people who literally didn’t knew any better.
+Another one level of stupidity is to use ad-hoc imperative data structures for the blockckain representation, which result in subsequent “forks” and “upgrades” to get the in-principle flawed data structures to be less wrong.
+The imperative nature of the approach, in principle, produced all the expected problem from an imperative spaghetti codebase at all levels of abstraction.
+There is how we will fix this mess (learning from their mistakes).
+### The Principles to follow.
+The language for so-called Smart Contracts shall be a minimal, pure-functional, lazy one, such as David Turner’s KRC, which lately has been evolved to an advanced Miranda language.
+One more time: David Turner’s KRC is enough for everything. This is the basic principle. Miranda is also a good foundation, but it is even too powerful and too expressive than necessary.
+The evolved from KRC Miranda language added advanced features, such as polymorphic functions and parameterized types, which, arguably are not even necessary for so-called Smart Contracts.
+The goal of advanced type system is to be able to express (formally define and check for correctness) actual representation and implementation the crucial, most fundamental mathematical notions of Ordering, Equality, Integral, etc as proper type-classes (or type-traits), which define a whole “families” of types that implement the necceary and sufficient abstract interfaces, like Eq, Ord, Integral, etc. These are absolutely necessary, along with the proper full numeric-tower (a hierarchy of numerical types in Scheme), but the user-facing language of actual “smart contracts” does not have to be powerful-enough to actually express (define) all these fundamental type-classes, but only to use thems. This approach of providing a small pure-functional language to the users (programmers) has been pioneered by Erlang, which literally was as simple as KRC (well, Prolog), augmented with network and process-related primitives, and, most importantly, extended with the pattern-matching on receive (primitive), and built-in send primitive.
+This is exactly how an educated person would approach the problem – augmenting a minimal pure-functional langauge with necessary primitives (including implicit parameters) and advanced features such as pattern-matching on “terms”. Erlang did it exactly right by having a very basic and simple “type-system” (it is actually dynamically typed) of terms and numbers (and bits and pids).
+So, at the level of an actual user-facing language of writing “smart contracts” the approach is of a necessary and sufficient minimalism and strict mathematical purism (lazy, pure-functional, just like math itself), augmented with send/recieve (and other domain-specific) primitives.
+Notice that while we need some sequences primitives and proper sorting, we do not have to define the proper List Functor or properly generalized sequences in the language itself, but can export carefully choosen minimal set of primitives, which under the hood adhere to the necessary Functor and Monadic laws, etc.
+Again, we absolutely adhere to the principles and re-use the last 50 years of the Pure-Functional Lazy language research, especially how modern Haskell evolved a proper hierarchy of fundamental type-classes for all the fundamental mathematical notions and relations, but we do not have to provide the ability to define these in the user-facing language for writing smart contracts.
+We must, however, follow all the “laws” and structural constraints without naming them or even polluting the conceptual namespace.
+Yes, we need sequences and sorting for smart contracts, but we can provide a minimal set of pre-defined primitive functions and syntactic forms, just like Erlang did.
+The implementation of a VM is, of course, the classic, well-researched STG-Machine, not an ad-hoc amateur imperative JVM-like amateur crap.
+There is another set of idea to explore: The Miranda language actually compiles to just 3 combinators, which is absolutely the way to implement the “gas” and other VM mettering, in principle.
+Haskell compiles (desugars) to the System F Omega intermediate representation, and the Instruction set of the GHC’s STG Machine is just a half-a-dozen data constructors.
+For the actual block-chain data representation (data structures), any block-chain, in principle, is a Functor (an immutable, persistent tree), augmented with necessary checksums. All the operations, again, in principle, are Natural Transformations, which preserve the underlying structure.
+One more time: an immutable, persistent Functor with a corresponding Initial Algebra and a set of Natural Transformations, no more, no less.
+Modeling a whole block-chain from the first principles shall simplify the code to its mathematical executable specification, reduce the amount of code by several orders of magnitude (again, to a executable mathematical specs) and even approach the theoretical perfection (a structural fixed point) when nothing can be removed or further streamlined or simplified, just like certain implementations of the core standard modules (such as List or Ord) of the modern Haskell language (or Ocaml’s standard library, which reads as a textbook code).
+The whole “block-chain” can be as small and clear as (parts of) the Haskell prelude. This is the ultimate goal.
+We, however, have to learn from the mistakes of the idiots and form the rare, evolved insights and discoveries or the last 20 years of amateur struggles with imperative block-chain implementations.
+The structure is still, ultimately, a Functor of a persistent, immutable tree-like (recursive) structure, but some practical optimizations have been developed (discovered). This does not imply more code, but “just right” structure and better checksums.
+Please examine and follow the online articles and the corresponding source code on Github as reference implementations, to synthetize a “just right”, “structural fixed point” for a minimal block-chain representation as an executable mathematical specification.
+Please design the proper Functor based representation of a universal (general-enough) blockchain to begin with. Everything else will “naturally follow” from its structure, according to the classic “Data Dominates” principle.
+Please write down the minimal necessary and sufficient set of the core Algebraic Data Types (GADTs, Initial Algebras) that are enough to represent a principle-guided, Category Theory based proof-of-concept blockchain form the first principles, in a pure-functional subset of modern , using all the advanced type-system features.
+Please also examine some typical shitcoin implementation (ERC20 tokens) on Github in Solidity (which is a fucking abomination, even worse than PHP itself), to make sure that the only primitives they use are just basic arithmetic and send/receive, to validate our thesis that a minimal language, based on the simply-typed lambda calculus (not even full System F Omega) is just enough for everything involved in a “smart contract”.
+It is kind of amazing how bad and wrong Solidity is.
+The goal is to design a minimalistic library, similar to ZIO2 or Cats-effects, which is based on layered hierarchy of DSLs and the Interpreter pattern.
+To summarize: KRC/Miranda on STG-Machine is what it should have been right from the start.
 ...</p>
   </div>
   <footer class="entry-footer">
 
-<span title='2026-04-14 00:00:00 +0545 +0545'>April 14, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-04-14T00:00:00+05:45'>April 14, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to This is how" href="https://lngnmn2.github.io/articles/this-is-how/"></a>
 </article>
 
@@ -192,7 +235,7 @@ What is remarkable and unprecedented, is that the process of training is a valid
   </div>
   <footer class="entry-footer">
 
-<span title='2026-04-07 00:00:00 +0545 +0545'>April 7, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-04-07T00:00:00+05:45'>April 7, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to The Artificial Conditioning at a scale." href="https://lngnmn2.github.io/articles/the-artificial-conditioning/"></a>
 </article>
 
@@ -209,7 +252,7 @@ A state-of-the art LLM model, even a miserable “30B” ones (Ike Qwen3.5-30B),
   </div>
   <footer class="entry-footer">
 
-<span title='2026-03-28 00:00:00 +0545 +0545'>March 28, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-03-28T00:00:00+05:45'>March 28, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to The only good thing about so-called AI" href="https://lngnmn2.github.io/articles/the-only-good-thing/"></a>
 </article>
 
@@ -228,7 +271,7 @@ this is still an abstract token-level (not even syntax) probabilistic modelling 
   </div>
   <footer class="entry-footer">
 
-<span title='2026-03-26 00:00:00 +0545 +0545'>March 26, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-03-26T00:00:00+05:45'>March 26, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to The state of the craft (so far)" href="https://lngnmn2.github.io/articles/the-state-of-the-craft/"></a>
 </article>
 
@@ -247,7 +290,7 @@ Yes, you will get just a 1-2 generated tokens per second, so it would feel like 
   </div>
   <footer class="entry-footer">
 
-<span title='2026-02-23 00:00:00 +0545 +0545'>February 23, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-02-23T00:00:00+05:45'>February 23, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to Everyone is a fucking expert nowadays" href="https://lngnmn2.github.io/articles/everyone-is-a-fucking-expert/"></a>
 </article>
 
@@ -263,7 +306,7 @@ What is an intuitive understanding (which can be traced all the way back to the 
   </div>
   <footer class="entry-footer">
 
-<span title='2026-02-23 00:00:00 +0545 +0545'>February 23, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-02-23T00:00:00+05:45'>February 23, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to Let me show you a 100x" href="https://lngnmn2.github.io/articles/let-me-show-you-a-100x/"></a>
 </article>
 
@@ -280,7 +323,7 @@ A text of modern Program (the source code) is highly structured and regular. Thi
   </div>
   <footer class="entry-footer">
 
-<span title='2026-02-21 00:00:00 +0545 +0545'>February 21, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-02-21T00:00:00+05:45'>February 21, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to Here is how" href="https://lngnmn2.github.io/articles/here-is-how/"></a>
 </article>
 
@@ -297,26 +340,8 @@ Well, even the current manifestations of coding LLMs can be used to actual, non-
   </div>
   <footer class="entry-footer">
 
-<span title='2026-02-20 00:00:00 +0545 +0545'>February 20, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
+<span title='2026-02-20T00:00:00+05:45'>February 20, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
   <a class="entry-link" aria-label="post link to How To Use These Slop Generators" href="https://lngnmn2.github.io/articles/how-to-use-slop-generators/"></a>
-</article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Grok 4.20 (Beta) 4 agents
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>This shit is simply amazing at so many levels.
-They literally feed their slop to each other, producing an convincing cognitive illusion of a meaningful real-time collaboration to a normie.
-Yes, the idea to extend the context (adding new tokens to a context ‘so far’ with a hope of better outcome – a “better” stream of generated tokens) is by any means not a new one.
-The amazing part is that it basically pollutes the context with barely relevant slop.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2026-02-18 00:00:00 +0545 +0545'>February 18, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span></footer>
-  <a class="entry-link" aria-label="post link to Grok 4.20 (Beta) 4 agents" href="https://lngnmn2.github.io/articles/grok-4.20-beta-4-agents/"></a>
 </article>
 <footer class="page-footer">
   <nav class="pagination">
@@ -357,22 +382,38 @@ The amazing part is that it basically pollutes the context with barely relevant 
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -384,14 +425,20 @@ The amazing part is that it basically pollutes the context with barely relevant 
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

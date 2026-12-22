@@ -2,24 +2,20 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Reasoning LLMs | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="AI, LLM">
 <meta name="description" content="AUTHOR: &lt;lngnmn2@yahoo.com&gt;
 When I was a kid they told me not to stare at the sun I had this vision, that the brain structures are sort of like trees, while the &ldquo;branches&rdquo; are just like patches thorough our yard after fresh snow.
 Some of them remain thin, just someone walked across it absentmindedly, some gets broadened by a heavy re-use. Who would plow through a fresh snow while one could take follow the path that is already here.">
 <meta name="author" content="Ln Gnmn">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/reasoning-llms/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/reasoning-llms/">
 <noscript>
     <style>
@@ -128,7 +124,7 @@ Some of them remain thin, just someone walked across it absentmindedly, some get
   "keywords": [
     "AI", "LLM"
   ],
-  "articleBody": "AUTHOR: When I was a kid they told me not to stare at the sun I had this vision, that the brain structures are sort of like trees, while the “branches” are just like patches thorough our yard after fresh snow.\nSome of them remain thin, just someone walked across it absentmindedly, some gets broadened by a heavy re-use. Who would plow through a fresh snow while one could take follow the path that is already here.\nSo called use of Reinforcement Learning for LLM tuning (after which it is able to mimic “reasoning”) is just the same thing in principle – the most “seen” or “feed in” paths (of weights) are getting updated.\nThis, of course, is a frequency based statistical “learning” which only mimics (in principle) and never actually learns.\nThe canonical example is “whether the Sun will rise tomorrow”. Statistical learning said “it will because it did so many times”. The real answet is “it will, because such giant processes do not fluctuate due to its nature, which are “slow and steady” nuclear reactions” within a particular locality\".\nAnother principle is my own – no amount of [frequency] statistical observations of trees directly from the above (where they all looks like spheres of leaves) will reveal the fact that there are roots, a single thunk and lots of branches from it.\nThese are the principal limitations of your “reasoning” LLMs, which are still just “dumb data structures” (data files).\nAgain, the so-called “reasoning” is mimicked just as if an actor in a movie would read the script.\n",
+  "articleBody": "AUTHOR: \u003clngnmn2@yahoo.com\u003e\nWhen I was a kid they told me not to stare at the sun I had this vision, that the brain structures are sort of like trees, while the “branches” are just like patches thorough our yard after fresh snow.\nSome of them remain thin, just someone walked across it absentmindedly, some gets broadened by a heavy re-use. Who would plow through a fresh snow while one could take follow the path that is already here.\nSo called use of Reinforcement Learning for LLM tuning (after which it is able to mimic “reasoning”) is just the same thing in principle – the most “seen” or “feed in” paths (of weights) are getting updated.\nThis, of course, is a frequency based statistical “learning” which only mimics (in principle) and never actually learns.\nThe canonical example is “whether the Sun will rise tomorrow”. Statistical learning said “it will because it did so many times”. The real answet is “it will, because such giant processes do not fluctuate due to its nature, which are “slow and steady” nuclear reactions” within a particular locality\".\nAnother principle is my own – no amount of [frequency] statistical observations of trees directly from the above (where they all looks like spheres of leaves) will reveal the fact that there are roots, a single thunk and lots of branches from it.\nThese are the principal limitations of your “reasoning” LLMs, which are still just “dumb data structures” (data files).\nAgain, the so-called “reasoning” is mimicked just as if an actor in a movie would read the script.\n",
   "wordCount" : "261",
   "inLanguage": "en",
   "datePublished": "2025-02-11T00:00:00+05:45",
@@ -199,7 +195,7 @@ Some of them remain thin, just someone walked across it absentmindedly, some get
     </h1>
     <div class="post-meta">
 
-<span title='2025-02-11 00:00:00 +0545 +0545'>February 11, 2025</span>&nbsp;·&nbsp;<span>Ln Gnmn</span>
+<span title='2025-02-11T00:00:00+05:45'>February 11, 2025</span>&nbsp;·&nbsp;<span>Ln Gnmn</span>
 
 </div>
   </header> 
@@ -253,22 +249,38 @@ Some of them remain thin, just someone walked across it absentmindedly, some get
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -280,14 +292,20 @@ Some of them remain thin, just someone walked across it absentmindedly, some get
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

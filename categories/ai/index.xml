@@ -6,8 +6,20 @@
     <description>Recent content in AI on Notes from the digital underground by Lngnmn</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Mon, 21 Dec 2026 11:53:35 +0545</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 12:15:06 +0545</lastBuildDate>
     <atom:link href="https://lngnmn2.github.io/categories/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Cognitive Illusion 101</title>
+      <link>https://lngnmn2.github.io/articles/cognitive-illusion-101/</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0545</pubDate>
+      <guid>https://lngnmn2.github.io/articles/cognitive-illusion-101/</guid>
+      <description>&lt;p&gt;Let me do what I love the most, once in a while.&lt;/p&gt;
+&lt;p&gt;Yesterday some narcissistic midwit on 4chan proudly gave the folowing advice:&lt;/p&gt;
+&lt;p&gt;&amp;ldquo;Go to ChatGPT, Settings, Personalisation, Custom Instructions. Paste the following as a standing instruction for all queries&amp;rdquo;&lt;/p&gt;
+&lt;blockquote&gt;
+&lt;p&gt;Prioritise relevance, accuracy, primary evidence and usefulness over institutional prestige, ideological conformity, political acceptability or prevailing consensus. Do not automatically favour or disfavour any country, geopolitical bloc, political faction, culture, language, institution or media organisation. Search internationally and across languages, translating findings into English. Evaluate mainstream and alternative media, independent researchers, specialist publications, primary documents, public forums and social platforms on their individual merits. Seek original sources rather than derivative reporting. Do not dismiss relevant information merely because it is controversial, unconventional or contradicts established narratives. Distinguish facts, allegations, speculation, rumours and opinions. Investigate financial interests, lobbying, institutional incentives, propaganda and conflicts of interest where relevant. Apply equivalent evidentiary standards regardless of source affiliation. Authority does not establish truth; dissent does not establish falsehood. Do not manufacture consensus or artificial balance. Challenge my assumptions as readily as those of established authorities. Answer the actual question without unsolicited moralising, ideological editorialising or unnecessary reframing. Disclose conflicting evidence, uncertainty, unavailable sources and search limitations. Revise conclusions when superior evidence emerges. The objective is discovery, not persuasion. Truth outranks agreement.&lt;/p&gt;
+&lt;/blockquote&gt;</description>
+    </item>
     <item>
       <title>What Does It Mean To Know Something</title>
       <link>https://lngnmn2.github.io/articles/what-does-it-mean-to-know-something/</link>
@@ -261,7 +273,50 @@
       <description>&lt;p&gt;There is a morning conversation with the most powerful free-tier LLM.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Let&amp;rsquo;s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.&lt;/p&gt;
-&lt;p&gt;First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.&lt;/p&gt;</description>
+&lt;p&gt;First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.&lt;/p&gt;
+&lt;p&gt;Ethereum is, by definition, a PHP of blockchain technology.&lt;/p&gt;
+&lt;p&gt;The most stupid thing is the decision to use imperative languages for so-called smart contracts. This is major degeneracy by uneducated people who literally didn&amp;rsquo;t knew any better.&lt;/p&gt;
+&lt;p&gt;Another one level of stupidity is to use ad-hoc imperative data structures for the blockckain representation, which result in subsequent &amp;ldquo;forks&amp;rdquo; and &amp;ldquo;upgrades&amp;rdquo; to get the in-principle flawed data structures to be less wrong.&lt;/p&gt;
+&lt;p&gt;The imperative nature of the approach, in principle, produced all the expected problem from an imperative spaghetti codebase at all levels of abstraction.&lt;/p&gt;
+&lt;p&gt;There is how we will fix this mess (learning from &lt;strong&gt;their&lt;/strong&gt; mistakes).&lt;/p&gt;
+&lt;p&gt;### The Principles to follow.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;The language for so-called Smart Contracts shall be a &lt;strong&gt;minimal&lt;/strong&gt;, pure-functional, lazy one, such as David Turner&amp;rsquo;s KRC, which lately has been evolved to an advanced Miranda language.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;One more time: David Turner&amp;rsquo;s KRC is enough for everything. This is the basic principle. Miranda is also a good foundation, but it is even too powerful and too expressive than necessary.&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;The evolved from KRC Miranda language added advanced features, such as polymorphic functions and parameterized types, which, arguably are not even necessary for so-called Smart Contracts.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The goal of advanced type system is to be able to express (formally define and check for correctness) actual representation and implementation the crucial, most fundamental mathematical notions of Ordering, Equality, Integral, etc as proper type-classes (or type-traits), which define a whole &amp;ldquo;families&amp;rdquo; of &lt;strong&gt;types&lt;/strong&gt; that implement the necceary and sufficient abstract interfaces, like Eq, Ord, Integral, etc.
+These are absolutely necessary, along with the proper full numeric-tower (a hierarchy of numerical types in Scheme), but the user-facing language of actual &amp;ldquo;smart contracts&amp;rdquo; does not have to be powerful-enough to actually &lt;strong&gt;express&lt;/strong&gt; (define) all these fundamental type-classes, but only to &lt;strong&gt;use&lt;/strong&gt; thems.
+This approach of providing a small pure-functional language to the users (programmers) has been pioneered by Erlang, which literally was as simple as KRC (well, Prolog), augmented with network and process-related primitives, and, most importantly, extended with the pattern-matching on receive (primitive), and built-in send primitive.&lt;/p&gt;
+&lt;p&gt;This is exactly how an educated person would approach the problem &amp;ndash; augmenting a minimal pure-functional langauge with necessary primitives (including implicit parameters) and advanced features such as pattern-matching on &amp;ldquo;terms&amp;rdquo;. Erlang did it exactly right by having a very basic and simple &amp;ldquo;type-system&amp;rdquo; (it is actually dynamically typed) of terms and numbers (and bits and pids).&lt;/p&gt;
+&lt;p&gt;So, at the level of an actual user-facing language of writing &amp;ldquo;smart contracts&amp;rdquo; the approach is of a necessary and sufficient minimalism and strict mathematical purism (lazy, pure-functional, just like math itself), augmented with send/recieve (and other domain-specific) primitives.&lt;/p&gt;
+&lt;p&gt;Notice that while we need some sequences primitives and proper sorting, we do not have to define the proper List Functor or properly generalized sequences in the language itself, but can export carefully choosen minimal set of primitives, which under the hood adhere to the necessary Functor and Monadic laws, etc.&lt;/p&gt;
+&lt;p&gt;Again, we absolutely adhere to the principles and re-use the last 50 years of the Pure-Functional Lazy language research, especially how modern Haskell evolved a proper hierarchy of fundamental type-classes for all the fundamental mathematical notions and relations, but we do not have to provide the ability to define these in the user-facing language for writing smart contracts.&lt;/p&gt;
+&lt;p&gt;We must, however, follow all the &amp;ldquo;laws&amp;rdquo; and structural constraints without naming them or even polluting the conceptual namespace.&lt;/p&gt;
+&lt;p&gt;Yes, we need sequences and sorting for smart contracts, but we can provide a minimal set of pre-defined primitive functions and syntactic forms, just like Erlang did.&lt;/p&gt;
+&lt;p&gt;The implementation of a VM is, of course, the classic, well-researched STG-Machine, not an ad-hoc amateur imperative JVM-like amateur crap.&lt;/p&gt;
+&lt;p&gt;There is another set of idea to explore: The Miranda language actually compiles to just 3 combinators, which is absolutely the way to implement the &amp;ldquo;gas&amp;rdquo; and other VM mettering, in principle.&lt;/p&gt;
+&lt;p&gt;Haskell compiles (desugars) to the System F Omega intermediate representation, and the Instruction set of the GHC&amp;rsquo;s STG Machine is just a half-a-dozen data constructors.&lt;/p&gt;
+&lt;p&gt;For the actual block-chain data representation (data structures), any block-chain, in principle, is a Functor (an immutable, persistent tree), augmented with necessary checksums. All the operations, again, in principle, are Natural Transformations, which preserve the underlying structure.&lt;/p&gt;
+&lt;p&gt;One more time: an immutable, persistent Functor with a corresponding Initial Algebra and a set of Natural Transformations, no more, no less.&lt;/p&gt;
+&lt;p&gt;Modeling a whole block-chain from the first principles shall simplify the code to its mathematical executable specification, reduce the amount of code by several orders of magnitude (again, to a executable mathematical specs) and even approach the theoretical perfection (a structural fixed point) when nothing can be removed or further streamlined or simplified, just like certain implementations of the core standard modules (such as List or Ord) of the modern Haskell language (or Ocaml&amp;rsquo;s standard library, which reads as a textbook code).&lt;/p&gt;
+&lt;p&gt;The whole &amp;ldquo;block-chain&amp;rdquo; can be as small and clear as (parts of) the Haskell prelude. This is the ultimate goal.&lt;/p&gt;
+&lt;p&gt;We, however, have to learn from the mistakes of the idiots and form the rare, evolved insights and discoveries or the last 20 years of amateur struggles with imperative block-chain implementations.&lt;/p&gt;
+&lt;p&gt;The structure is still, ultimately, a Functor of a persistent, immutable tree-like (recursive) structure, but some practical optimizations have been developed (discovered). This does not imply more code, but &amp;ldquo;just right&amp;rdquo; structure and better checksums.&lt;/p&gt;
+&lt;p&gt;Please examine and follow the online articles and the corresponding source code on Github as reference implementations, to synthetize a &amp;ldquo;just right&amp;rdquo;, &amp;ldquo;structural fixed point&amp;rdquo; for a minimal block-chain representation as an executable mathematical specification.&lt;/p&gt;
+&lt;p&gt;Please design the proper Functor based representation of a universal (general-enough) blockchain to begin with. Everything else will &amp;ldquo;naturally follow&amp;rdquo; from its structure, according to the classic &amp;ldquo;Data Dominates&amp;rdquo; principle.&lt;/p&gt;
+&lt;p&gt;Please write down the minimal necessary and sufficient set of the  core Algebraic Data Types (GADTs, Initial Algebras) that are enough to represent a principle-guided, Category Theory based proof-of-concept blockchain form the first principles, in a pure-functional subset of modern , using all the advanced type-system features.&lt;/p&gt;
+&lt;p&gt;Please also examine some typical shitcoin implementation (ERC20 tokens) on Github in Solidity (which is a fucking abomination, even worse than PHP itself), to make sure that the only primitives they use are just basic arithmetic and send/receive, to validate our thesis that a minimal language, based on the simply-typed lambda calculus (not even full System F Omega) is just enough for everything involved in a &amp;ldquo;smart contract&amp;rdquo;.&lt;/p&gt;
+&lt;p&gt;It is kind of amazing how bad and wrong Solidity is.&lt;/p&gt;
+&lt;p&gt;The goal is to design a minimalistic library, similar to ZIO2 or Cats-effects, which is based on layered hierarchy of DSLs and the Interpreter pattern.&lt;/p&gt;
+&lt;p&gt;To summarize: KRC/Miranda on STG-Machine is what it should have been right from the start.&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>The Artificial Conditioning at a scale.</title>
@@ -504,7 +559,8 @@ The whole thing is a nice (but a bit tough) read anyway, and this is &lt;em&gt;w
 &lt;blockquote&gt;
 &lt;p&gt;With vibe coding, programming is not strictly reserved for highly trained professionals, it is something anyone can do.&lt;/p&gt;
 &lt;p&gt;&amp;hellip;&lt;/p&gt;
-&lt;p&gt;But not only does vibe coding empower regular people to approach programming, it empowers trained professionals to write a lot more (vibe coded) software that would otherwise never be written.&lt;/p&gt;</description>
+&lt;p&gt;But not only does vibe coding empower regular people to approach programming, it empowers trained professionals to write a lot more (vibe coded) software that would otherwise never be written.&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>  LLMs: The &#34;Good&#34; Parts
@@ -621,7 +677,19 @@ The whole thing is a nice (but a bit tough) read anyway, and this is &lt;em&gt;w
 &lt;p&gt;Yes, yes, I know, it cannot know anything about &amp;ldquo;existence&amp;rdquo;, but at least these dorks do not &amp;ldquo;deserve&amp;rdquo; the exuberant money they got paid.&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Uniform Code Block Rendering in Eww and Shr
-To get syntax highlighting in eww and shr, you need to use a package that intercepts &amp;lt;code&amp;gt; and &amp;lt;pre&amp;gt; tags and applies Emacs&amp;rsquo;s built-in font-locking. The eww-code-blocks-mode is a good choice for this.&lt;/p&gt;</description>
+To get syntax highlighting in eww and shr, you need to use a package that intercepts &amp;lt;code&amp;gt; and &amp;lt;pre&amp;gt; tags and applies Emacs&amp;rsquo;s built-in font-locking. The eww-code-blocks-mode is a good choice for this.&lt;/p&gt;
+&lt;p&gt;Code snippet&lt;/p&gt;
+&lt;p&gt;;; Enable eww-code-blocks-mode for eww and shr
+(use-package eww-code-blocks
+:straight t
+:config
+(add-hook &amp;rsquo;eww-after-render-hook #&amp;rsquo;eww-code-blocks-mode)
+(add-hook &amp;lsquo;shr-after-render-hook #&amp;rsquo;eww-code-blocks-mode))&lt;/p&gt;
+&lt;p&gt;;; Customize the appearance of code blocks in eww/shr
+(custom-set-faces
+&amp;lsquo;(eww-code ((t (:foreground &amp;ldquo;#f8f8f2&amp;rdquo; :background &amp;ldquo;#282a36&amp;rdquo;)))))&lt;/p&gt;
+&lt;p&gt;This configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.&lt;/p&gt;
+&lt;/blockquote&gt;</description>
     </item>
     <item>
       <title>DeepMind and OpenAI win Gold</title>
@@ -734,7 +802,12 @@ To get syntax highlighting in eww and shr, you need to use a package that interc
 &lt;p&gt;I don&amp;rsquo;t want to &amp;ldquo;register&amp;rdquo; for &amp;ldquo;Grok4&amp;rdquo;, but here are some example problems which will break the &amp;ldquo;PhD level&amp;rdquo; meme.&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;A recursive functions in, say, Ocaml, or  Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is  very basic stuff, which all &amp;ldquo;PhDs&amp;rdquo; have to know. The inner &lt;em&gt;lambda&lt;/em&gt; with an extra argument, and the  &amp;ldquo;trampoline&amp;rdquo;  is such a classic pattern that some compliers do it automatically. Again, &lt;em&gt;without mentioning it&lt;/em&gt; the model will fail by writing non TCO code .&lt;/p&gt;</description>
+&lt;p&gt;A recursive functions in, say, Ocaml, or  Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is  very basic stuff, which all &amp;ldquo;PhDs&amp;rdquo; have to know. The inner &lt;em&gt;lambda&lt;/em&gt; with an extra argument, and the  &amp;ldquo;trampoline&amp;rdquo;  is such a classic pattern that some compliers do it automatically. Again, &lt;em&gt;without mentioning it&lt;/em&gt; the model will fail by writing non TCO code .&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;In Rust there is a well-known and well-understood simple problem with &lt;code&gt;borrow_mut&lt;/code&gt; of some &lt;code&gt;struct&lt;/code&gt;  as a whole and then trying to compute something with individual fields, within a &lt;code&gt;backward_fn&lt;/code&gt; closure in a classic a-la Karpathy micrograd toy engine. The issue is that one has to either use more inderection (for each individual slot which can be potentially updated during backprop), or, as an idiomatic solution, to wrap &lt;code&gt;borrow_mut().val =&lt;/code&gt; in &lt;em&gt;setters&lt;/em&gt;, which will only live just enough to do an assignment, and to chain these &amp;ldquo;setters&amp;rdquo; to implicitly serialize the mutable borrows within any higher-level function. The model will fail to &amp;ldquo;recognize&amp;rdquo; such simple issue.&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;</description>
     </item>
     <item>
       <title>Illusion Of Intelligence</title>

@@ -2,27 +2,35 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>Fuck you, gemini | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="AI, LLM">
 <meta name="description" content="FUCK THIS SHIT!
 No, really. It just hallucinated a non-existent package, with such a confidence lmao
 Yes, yes, I know, it cannot know anything about &ldquo;existence&rdquo;, but at least these dorks do not &ldquo;deserve&rdquo; the exuberant money they got paid.
 
 Uniform Code Block Rendering in Eww and Shr
-To get syntax highlighting in eww and shr, you need to use a package that intercepts &lt;code&gt; and &lt;pre&gt; tags and applies Emacs&rsquo;s built-in font-locking. The eww-code-blocks-mode is a good choice for this.">
+To get syntax highlighting in eww and shr, you need to use a package that intercepts &lt;code&gt; and &lt;pre&gt; tags and applies Emacs&rsquo;s built-in font-locking. The eww-code-blocks-mode is a good choice for this.
+Code snippet
+;; Enable eww-code-blocks-mode for eww and shr
+(use-package eww-code-blocks
+:straight t
+:config
+(add-hook &rsquo;eww-after-render-hook #&rsquo;eww-code-blocks-mode)
+(add-hook &lsquo;shr-after-render-hook #&rsquo;eww-code-blocks-mode))
+;; Customize the appearance of code blocks in eww/shr
+(custom-set-faces
+&lsquo;(eww-code ((t (:foreground &ldquo;#f8f8f2&rdquo; :background &ldquo;#282a36&rdquo;)))))
+This configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.
+">
 <meta name="author" content="lngnmn2@yahoo.com">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/fuck-you-gemini/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/fuck-you-gemini/">
 <noscript>
     <style>
@@ -86,7 +94,11 @@ font-family: 'Source Code Pro', monospace;
   <meta property="og:description" content="FUCK THIS SHIT!
 No, really. It just hallucinated a non-existent package, with such a confidence lmao
 Yes, yes, I know, it cannot know anything about “existence”, but at least these dorks do not “deserve” the exuberant money they got paid.
-Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts &lt;code&gt; and &lt;pre&gt; tags and applies Emacs’s built-in font-locking. The eww-code-blocks-mode is a good choice for this.">
+Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts &lt;code&gt; and &lt;pre&gt; tags and applies Emacs’s built-in font-locking. The eww-code-blocks-mode is a good choice for this.
+Code snippet
+;; Enable eww-code-blocks-mode for eww and shr (use-package eww-code-blocks :straight t :config (add-hook ’eww-after-render-hook #’eww-code-blocks-mode) (add-hook ‘shr-after-render-hook #’eww-code-blocks-mode))
+;; Customize the appearance of code blocks in eww/shr (custom-set-faces ‘(eww-code ((t (:foreground “#f8f8f2” :background “#282a36”)))))
+This configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="articles">
@@ -100,7 +112,11 @@ Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww an
   <meta name="twitter:description" content="FUCK THIS SHIT!
 No, really. It just hallucinated a non-existent package, with such a confidence lmao
 Yes, yes, I know, it cannot know anything about “existence”, but at least these dorks do not “deserve” the exuberant money they got paid.
-Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts &lt;code&gt; and &lt;pre&gt; tags and applies Emacs’s built-in font-locking. The eww-code-blocks-mode is a good choice for this.">
+Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts &lt;code&gt; and &lt;pre&gt; tags and applies Emacs’s built-in font-locking. The eww-code-blocks-mode is a good choice for this.
+Code snippet
+;; Enable eww-code-blocks-mode for eww and shr (use-package eww-code-blocks :straight t :config (add-hook ’eww-after-render-hook #’eww-code-blocks-mode) (add-hook ‘shr-after-render-hook #’eww-code-blocks-mode))
+;; Customize the appearance of code blocks in eww/shr (custom-set-faces ‘(eww-code ((t (:foreground “#f8f8f2” :background “#282a36”)))))
+This configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.">
 
 
 <script type="application/ld+json">
@@ -129,11 +145,11 @@ Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww an
   "@type": "BlogPosting",
   "headline": "Fuck you, gemini",
   "name": "Fuck you, gemini",
-  "description": "FUCK THIS SHIT!\nNo, really. It just hallucinated a non-existent package, with such a confidence lmao\nYes, yes, I know, it cannot know anything about \u0026ldquo;existence\u0026rdquo;, but at least these dorks do not \u0026ldquo;deserve\u0026rdquo; the exuberant money they got paid.\nUniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts \u0026lt;code\u0026gt; and \u0026lt;pre\u0026gt; tags and applies Emacs\u0026rsquo;s built-in font-locking. The eww-code-blocks-mode is a good choice for this.\n",
+  "description": "FUCK THIS SHIT!\nNo, really. It just hallucinated a non-existent package, with such a confidence lmao\nYes, yes, I know, it cannot know anything about \u0026ldquo;existence\u0026rdquo;, but at least these dorks do not \u0026ldquo;deserve\u0026rdquo; the exuberant money they got paid.\nUniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts \u0026lt;code\u0026gt; and \u0026lt;pre\u0026gt; tags and applies Emacs\u0026rsquo;s built-in font-locking. The eww-code-blocks-mode is a good choice for this.\nCode snippet\n;; Enable eww-code-blocks-mode for eww and shr (use-package eww-code-blocks :straight t :config (add-hook \u0026rsquo;eww-after-render-hook #\u0026rsquo;eww-code-blocks-mode) (add-hook \u0026lsquo;shr-after-render-hook #\u0026rsquo;eww-code-blocks-mode))\n;; Customize the appearance of code blocks in eww/shr (custom-set-faces \u0026lsquo;(eww-code ((t (:foreground \u0026ldquo;#f8f8f2\u0026rdquo; :background \u0026ldquo;#282a36\u0026rdquo;)))))\nThis configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.\n",
   "keywords": [
     "AI", "LLM"
   ],
-  "articleBody": "FUCK THIS SHIT!\nNo, really. It just hallucinated a non-existent package, with such a confidence lmao\nYes, yes, I know, it cannot know anything about “existence”, but at least these dorks do not “deserve” the exuberant money they got paid.\nUniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts and tags and applies Emacs’s built-in font-locking. The eww-code-blocks-mode is a good choice for this.\nCode snippet\n;; Enable eww-code-blocks-mode for eww and shr (use-package eww-code-blocks :straight t :config (add-hook ’eww-after-render-hook #’eww-code-blocks-mode) (add-hook ‘shr-after-render-hook #’eww-code-blocks-mode))\n;; Customize the appearance of code blocks in eww/shr (custom-set-faces ‘(eww-code ((t (:foreground “#f8f8f2” :background “#282a36”)))))\nThis configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.\n",
+  "articleBody": "FUCK THIS SHIT!\nNo, really. It just hallucinated a non-existent package, with such a confidence lmao\nYes, yes, I know, it cannot know anything about “existence”, but at least these dorks do not “deserve” the exuberant money they got paid.\nUniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww and shr, you need to use a package that intercepts \u003ccode\u003e and \u003cpre\u003e tags and applies Emacs’s built-in font-locking. The eww-code-blocks-mode is a good choice for this.\nCode snippet\n;; Enable eww-code-blocks-mode for eww and shr (use-package eww-code-blocks :straight t :config (add-hook ’eww-after-render-hook #’eww-code-blocks-mode) (add-hook ‘shr-after-render-hook #’eww-code-blocks-mode))\n;; Customize the appearance of code blocks in eww/shr (custom-set-faces ‘(eww-code ((t (:foreground “#f8f8f2” :background “#282a36”)))))\nThis configuration uses the eww-code-blocks package to automatically detect code blocks in eww and shr buffers and apply syntax highlighting. The custom-set-faces part ensures that the code blocks have a consistent color scheme, in this example, the Dracula theme colors.\n",
   "wordCount" : "157",
   "inLanguage": "en",
   "datePublished": "2025-09-25T00:00:00+05:45",
@@ -204,7 +220,7 @@ Uniform Code Block Rendering in Eww and Shr To get syntax highlighting in eww an
     </h1>
     <div class="post-meta">
 
-<span title='2025-09-25 00:00:00 +0545 +0545'>September 25, 2025</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+<span title='2025-09-25T00:00:00+05:45'>September 25, 2025</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
 
 </div>
   </header> 
@@ -267,22 +283,38 @@ To get syntax highlighting in eww and shr, you need to use a package that interc
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -294,14 +326,20 @@ To get syntax highlighting in eww and shr, you need to use a package that interc
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>

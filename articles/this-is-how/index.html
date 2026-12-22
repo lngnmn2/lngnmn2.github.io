@@ -2,25 +2,64 @@
 <html lang="en" dir="auto" data-theme="auto">
 
 <head><meta charset="utf-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="index, follow">
 <title>This is how | Notes from the digital underground by Lngnmn</title>
-<meta name="keywords" content="AI, LLM, bullshit">
 <meta name="description" content="There is a morning conversation with the most powerful free-tier LLM.
 
 Let&rsquo;s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.
-First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.">
+First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.
+Ethereum is, by definition, a PHP of blockchain technology.
+The most stupid thing is the decision to use imperative languages for so-called smart contracts. This is major degeneracy by uneducated people who literally didn&rsquo;t knew any better.
+Another one level of stupidity is to use ad-hoc imperative data structures for the blockckain representation, which result in subsequent &ldquo;forks&rdquo; and &ldquo;upgrades&rdquo; to get the in-principle flawed data structures to be less wrong.
+The imperative nature of the approach, in principle, produced all the expected problem from an imperative spaghetti codebase at all levels of abstraction.
+There is how we will fix this mess (learning from their mistakes).
+### The Principles to follow.
+
+
+The language for so-called Smart Contracts shall be a minimal, pure-functional, lazy one, such as David Turner&rsquo;s KRC, which lately has been evolved to an advanced Miranda language.
+
+
+One more time: David Turner&rsquo;s KRC is enough for everything. This is the basic principle. Miranda is also a good foundation, but it is even too powerful and too expressive than necessary.
+
+
+The evolved from KRC Miranda language added advanced features, such as polymorphic functions and parameterized types, which, arguably are not even necessary for so-called Smart Contracts.
+
+
+The goal of advanced type system is to be able to express (formally define and check for correctness) actual representation and implementation the crucial, most fundamental mathematical notions of Ordering, Equality, Integral, etc as proper type-classes (or type-traits), which define a whole &ldquo;families&rdquo; of types that implement the necceary and sufficient abstract interfaces, like Eq, Ord, Integral, etc.
+These are absolutely necessary, along with the proper full numeric-tower (a hierarchy of numerical types in Scheme), but the user-facing language of actual &ldquo;smart contracts&rdquo; does not have to be powerful-enough to actually express (define) all these fundamental type-classes, but only to use thems.
+This approach of providing a small pure-functional language to the users (programmers) has been pioneered by Erlang, which literally was as simple as KRC (well, Prolog), augmented with network and process-related primitives, and, most importantly, extended with the pattern-matching on receive (primitive), and built-in send primitive.
+This is exactly how an educated person would approach the problem &ndash; augmenting a minimal pure-functional langauge with necessary primitives (including implicit parameters) and advanced features such as pattern-matching on &ldquo;terms&rdquo;. Erlang did it exactly right by having a very basic and simple &ldquo;type-system&rdquo; (it is actually dynamically typed) of terms and numbers (and bits and pids).
+So, at the level of an actual user-facing language of writing &ldquo;smart contracts&rdquo; the approach is of a necessary and sufficient minimalism and strict mathematical purism (lazy, pure-functional, just like math itself), augmented with send/recieve (and other domain-specific) primitives.
+Notice that while we need some sequences primitives and proper sorting, we do not have to define the proper List Functor or properly generalized sequences in the language itself, but can export carefully choosen minimal set of primitives, which under the hood adhere to the necessary Functor and Monadic laws, etc.
+Again, we absolutely adhere to the principles and re-use the last 50 years of the Pure-Functional Lazy language research, especially how modern Haskell evolved a proper hierarchy of fundamental type-classes for all the fundamental mathematical notions and relations, but we do not have to provide the ability to define these in the user-facing language for writing smart contracts.
+We must, however, follow all the &ldquo;laws&rdquo; and structural constraints without naming them or even polluting the conceptual namespace.
+Yes, we need sequences and sorting for smart contracts, but we can provide a minimal set of pre-defined primitive functions and syntactic forms, just like Erlang did.
+The implementation of a VM is, of course, the classic, well-researched STG-Machine, not an ad-hoc amateur imperative JVM-like amateur crap.
+There is another set of idea to explore: The Miranda language actually compiles to just 3 combinators, which is absolutely the way to implement the &ldquo;gas&rdquo; and other VM mettering, in principle.
+Haskell compiles (desugars) to the System F Omega intermediate representation, and the Instruction set of the GHC&rsquo;s STG Machine is just a half-a-dozen data constructors.
+For the actual block-chain data representation (data structures), any block-chain, in principle, is a Functor (an immutable, persistent tree), augmented with necessary checksums. All the operations, again, in principle, are Natural Transformations, which preserve the underlying structure.
+One more time: an immutable, persistent Functor with a corresponding Initial Algebra and a set of Natural Transformations, no more, no less.
+Modeling a whole block-chain from the first principles shall simplify the code to its mathematical executable specification, reduce the amount of code by several orders of magnitude (again, to a executable mathematical specs) and even approach the theoretical perfection (a structural fixed point) when nothing can be removed or further streamlined or simplified, just like certain implementations of the core standard modules (such as List or Ord) of the modern Haskell language (or Ocaml&rsquo;s standard library, which reads as a textbook code).
+The whole &ldquo;block-chain&rdquo; can be as small and clear as (parts of) the Haskell prelude. This is the ultimate goal.
+We, however, have to learn from the mistakes of the idiots and form the rare, evolved insights and discoveries or the last 20 years of amateur struggles with imperative block-chain implementations.
+The structure is still, ultimately, a Functor of a persistent, immutable tree-like (recursive) structure, but some practical optimizations have been developed (discovered). This does not imply more code, but &ldquo;just right&rdquo; structure and better checksums.
+Please examine and follow the online articles and the corresponding source code on Github as reference implementations, to synthetize a &ldquo;just right&rdquo;, &ldquo;structural fixed point&rdquo; for a minimal block-chain representation as an executable mathematical specification.
+Please design the proper Functor based representation of a universal (general-enough) blockchain to begin with. Everything else will &ldquo;naturally follow&rdquo; from its structure, according to the classic &ldquo;Data Dominates&rdquo; principle.
+Please write down the minimal necessary and sufficient set of the  core Algebraic Data Types (GADTs, Initial Algebras) that are enough to represent a principle-guided, Category Theory based proof-of-concept blockchain form the first principles, in a pure-functional subset of modern , using all the advanced type-system features.
+Please also examine some typical shitcoin implementation (ERC20 tokens) on Github in Solidity (which is a fucking abomination, even worse than PHP itself), to make sure that the only primitives they use are just basic arithmetic and send/receive, to validate our thesis that a minimal language, based on the simply-typed lambda calculus (not even full System F Omega) is just enough for everything involved in a &ldquo;smart contract&rdquo;.
+It is kind of amazing how bad and wrong Solidity is.
+The goal is to design a minimalistic library, similar to ZIO2 or Cats-effects, which is based on layered hierarchy of DSLs and the Interpreter pattern.
+To summarize: KRC/Miranda on STG-Machine is what it should have been right from the start.
+">
 <meta name="author" content="lngnmn2@yahoo.com">
 <link rel="canonical" href="https://lngnmn2.github.io/articles/this-is-how/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.cd9298b33628769aa1bc1acebbbfd7aa11ce81dfe03484d479e1907760249a1d.css" integrity="sha256-zZKYszYodpqhvBrOu7/XqhHOgd/gNITUeeGQd2Akmh0=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
 <link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
-<link rel="mask-icon" href="https://lngnmn2.github.io/safari-pinned-tab.svg">
 <meta name="theme-color" content="#2e2e33">
-<meta name="msapplication-TileColor" content="#2e2e33">
 <link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/this-is-how/">
 <noscript>
     <style>
@@ -83,7 +122,39 @@ font-family: 'Source Code Pro', monospace;
   <meta property="og:title" content="This is how">
   <meta property="og:description" content="There is a morning conversation with the most powerful free-tier LLM.
 Let’s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.
-First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.">
+First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.
+Ethereum is, by definition, a PHP of blockchain technology.
+The most stupid thing is the decision to use imperative languages for so-called smart contracts. This is major degeneracy by uneducated people who literally didn’t knew any better.
+Another one level of stupidity is to use ad-hoc imperative data structures for the blockckain representation, which result in subsequent “forks” and “upgrades” to get the in-principle flawed data structures to be less wrong.
+The imperative nature of the approach, in principle, produced all the expected problem from an imperative spaghetti codebase at all levels of abstraction.
+There is how we will fix this mess (learning from their mistakes).
+### The Principles to follow.
+The language for so-called Smart Contracts shall be a minimal, pure-functional, lazy one, such as David Turner’s KRC, which lately has been evolved to an advanced Miranda language.
+One more time: David Turner’s KRC is enough for everything. This is the basic principle. Miranda is also a good foundation, but it is even too powerful and too expressive than necessary.
+The evolved from KRC Miranda language added advanced features, such as polymorphic functions and parameterized types, which, arguably are not even necessary for so-called Smart Contracts.
+The goal of advanced type system is to be able to express (formally define and check for correctness) actual representation and implementation the crucial, most fundamental mathematical notions of Ordering, Equality, Integral, etc as proper type-classes (or type-traits), which define a whole “families” of types that implement the necceary and sufficient abstract interfaces, like Eq, Ord, Integral, etc. These are absolutely necessary, along with the proper full numeric-tower (a hierarchy of numerical types in Scheme), but the user-facing language of actual “smart contracts” does not have to be powerful-enough to actually express (define) all these fundamental type-classes, but only to use thems. This approach of providing a small pure-functional language to the users (programmers) has been pioneered by Erlang, which literally was as simple as KRC (well, Prolog), augmented with network and process-related primitives, and, most importantly, extended with the pattern-matching on receive (primitive), and built-in send primitive.
+This is exactly how an educated person would approach the problem – augmenting a minimal pure-functional langauge with necessary primitives (including implicit parameters) and advanced features such as pattern-matching on “terms”. Erlang did it exactly right by having a very basic and simple “type-system” (it is actually dynamically typed) of terms and numbers (and bits and pids).
+So, at the level of an actual user-facing language of writing “smart contracts” the approach is of a necessary and sufficient minimalism and strict mathematical purism (lazy, pure-functional, just like math itself), augmented with send/recieve (and other domain-specific) primitives.
+Notice that while we need some sequences primitives and proper sorting, we do not have to define the proper List Functor or properly generalized sequences in the language itself, but can export carefully choosen minimal set of primitives, which under the hood adhere to the necessary Functor and Monadic laws, etc.
+Again, we absolutely adhere to the principles and re-use the last 50 years of the Pure-Functional Lazy language research, especially how modern Haskell evolved a proper hierarchy of fundamental type-classes for all the fundamental mathematical notions and relations, but we do not have to provide the ability to define these in the user-facing language for writing smart contracts.
+We must, however, follow all the “laws” and structural constraints without naming them or even polluting the conceptual namespace.
+Yes, we need sequences and sorting for smart contracts, but we can provide a minimal set of pre-defined primitive functions and syntactic forms, just like Erlang did.
+The implementation of a VM is, of course, the classic, well-researched STG-Machine, not an ad-hoc amateur imperative JVM-like amateur crap.
+There is another set of idea to explore: The Miranda language actually compiles to just 3 combinators, which is absolutely the way to implement the “gas” and other VM mettering, in principle.
+Haskell compiles (desugars) to the System F Omega intermediate representation, and the Instruction set of the GHC’s STG Machine is just a half-a-dozen data constructors.
+For the actual block-chain data representation (data structures), any block-chain, in principle, is a Functor (an immutable, persistent tree), augmented with necessary checksums. All the operations, again, in principle, are Natural Transformations, which preserve the underlying structure.
+One more time: an immutable, persistent Functor with a corresponding Initial Algebra and a set of Natural Transformations, no more, no less.
+Modeling a whole block-chain from the first principles shall simplify the code to its mathematical executable specification, reduce the amount of code by several orders of magnitude (again, to a executable mathematical specs) and even approach the theoretical perfection (a structural fixed point) when nothing can be removed or further streamlined or simplified, just like certain implementations of the core standard modules (such as List or Ord) of the modern Haskell language (or Ocaml’s standard library, which reads as a textbook code).
+The whole “block-chain” can be as small and clear as (parts of) the Haskell prelude. This is the ultimate goal.
+We, however, have to learn from the mistakes of the idiots and form the rare, evolved insights and discoveries or the last 20 years of amateur struggles with imperative block-chain implementations.
+The structure is still, ultimately, a Functor of a persistent, immutable tree-like (recursive) structure, but some practical optimizations have been developed (discovered). This does not imply more code, but “just right” structure and better checksums.
+Please examine and follow the online articles and the corresponding source code on Github as reference implementations, to synthetize a “just right”, “structural fixed point” for a minimal block-chain representation as an executable mathematical specification.
+Please design the proper Functor based representation of a universal (general-enough) blockchain to begin with. Everything else will “naturally follow” from its structure, according to the classic “Data Dominates” principle.
+Please write down the minimal necessary and sufficient set of the core Algebraic Data Types (GADTs, Initial Algebras) that are enough to represent a principle-guided, Category Theory based proof-of-concept blockchain form the first principles, in a pure-functional subset of modern , using all the advanced type-system features.
+Please also examine some typical shitcoin implementation (ERC20 tokens) on Github in Solidity (which is a fucking abomination, even worse than PHP itself), to make sure that the only primitives they use are just basic arithmetic and send/receive, to validate our thesis that a minimal language, based on the simply-typed lambda calculus (not even full System F Omega) is just enough for everything involved in a “smart contract”.
+It is kind of amazing how bad and wrong Solidity is.
+The goal is to design a minimalistic library, similar to ZIO2 or Cats-effects, which is based on layered hierarchy of DSLs and the Interpreter pattern.
+To summarize: KRC/Miranda on STG-Machine is what it should have been right from the start.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="article">
     <meta property="article:section" content="articles">
@@ -97,7 +168,39 @@ First of all, every single modern blockchain implementation is an amateur crap, 
   <meta name="twitter:title" content="This is how">
   <meta name="twitter:description" content="There is a morning conversation with the most powerful free-tier LLM.
 Let’s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.
-First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.">
+First of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.
+Ethereum is, by definition, a PHP of blockchain technology.
+The most stupid thing is the decision to use imperative languages for so-called smart contracts. This is major degeneracy by uneducated people who literally didn’t knew any better.
+Another one level of stupidity is to use ad-hoc imperative data structures for the blockckain representation, which result in subsequent “forks” and “upgrades” to get the in-principle flawed data structures to be less wrong.
+The imperative nature of the approach, in principle, produced all the expected problem from an imperative spaghetti codebase at all levels of abstraction.
+There is how we will fix this mess (learning from their mistakes).
+### The Principles to follow.
+The language for so-called Smart Contracts shall be a minimal, pure-functional, lazy one, such as David Turner’s KRC, which lately has been evolved to an advanced Miranda language.
+One more time: David Turner’s KRC is enough for everything. This is the basic principle. Miranda is also a good foundation, but it is even too powerful and too expressive than necessary.
+The evolved from KRC Miranda language added advanced features, such as polymorphic functions and parameterized types, which, arguably are not even necessary for so-called Smart Contracts.
+The goal of advanced type system is to be able to express (formally define and check for correctness) actual representation and implementation the crucial, most fundamental mathematical notions of Ordering, Equality, Integral, etc as proper type-classes (or type-traits), which define a whole “families” of types that implement the necceary and sufficient abstract interfaces, like Eq, Ord, Integral, etc. These are absolutely necessary, along with the proper full numeric-tower (a hierarchy of numerical types in Scheme), but the user-facing language of actual “smart contracts” does not have to be powerful-enough to actually express (define) all these fundamental type-classes, but only to use thems. This approach of providing a small pure-functional language to the users (programmers) has been pioneered by Erlang, which literally was as simple as KRC (well, Prolog), augmented with network and process-related primitives, and, most importantly, extended with the pattern-matching on receive (primitive), and built-in send primitive.
+This is exactly how an educated person would approach the problem – augmenting a minimal pure-functional langauge with necessary primitives (including implicit parameters) and advanced features such as pattern-matching on “terms”. Erlang did it exactly right by having a very basic and simple “type-system” (it is actually dynamically typed) of terms and numbers (and bits and pids).
+So, at the level of an actual user-facing language of writing “smart contracts” the approach is of a necessary and sufficient minimalism and strict mathematical purism (lazy, pure-functional, just like math itself), augmented with send/recieve (and other domain-specific) primitives.
+Notice that while we need some sequences primitives and proper sorting, we do not have to define the proper List Functor or properly generalized sequences in the language itself, but can export carefully choosen minimal set of primitives, which under the hood adhere to the necessary Functor and Monadic laws, etc.
+Again, we absolutely adhere to the principles and re-use the last 50 years of the Pure-Functional Lazy language research, especially how modern Haskell evolved a proper hierarchy of fundamental type-classes for all the fundamental mathematical notions and relations, but we do not have to provide the ability to define these in the user-facing language for writing smart contracts.
+We must, however, follow all the “laws” and structural constraints without naming them or even polluting the conceptual namespace.
+Yes, we need sequences and sorting for smart contracts, but we can provide a minimal set of pre-defined primitive functions and syntactic forms, just like Erlang did.
+The implementation of a VM is, of course, the classic, well-researched STG-Machine, not an ad-hoc amateur imperative JVM-like amateur crap.
+There is another set of idea to explore: The Miranda language actually compiles to just 3 combinators, which is absolutely the way to implement the “gas” and other VM mettering, in principle.
+Haskell compiles (desugars) to the System F Omega intermediate representation, and the Instruction set of the GHC’s STG Machine is just a half-a-dozen data constructors.
+For the actual block-chain data representation (data structures), any block-chain, in principle, is a Functor (an immutable, persistent tree), augmented with necessary checksums. All the operations, again, in principle, are Natural Transformations, which preserve the underlying structure.
+One more time: an immutable, persistent Functor with a corresponding Initial Algebra and a set of Natural Transformations, no more, no less.
+Modeling a whole block-chain from the first principles shall simplify the code to its mathematical executable specification, reduce the amount of code by several orders of magnitude (again, to a executable mathematical specs) and even approach the theoretical perfection (a structural fixed point) when nothing can be removed or further streamlined or simplified, just like certain implementations of the core standard modules (such as List or Ord) of the modern Haskell language (or Ocaml’s standard library, which reads as a textbook code).
+The whole “block-chain” can be as small and clear as (parts of) the Haskell prelude. This is the ultimate goal.
+We, however, have to learn from the mistakes of the idiots and form the rare, evolved insights and discoveries or the last 20 years of amateur struggles with imperative block-chain implementations.
+The structure is still, ultimately, a Functor of a persistent, immutable tree-like (recursive) structure, but some practical optimizations have been developed (discovered). This does not imply more code, but “just right” structure and better checksums.
+Please examine and follow the online articles and the corresponding source code on Github as reference implementations, to synthetize a “just right”, “structural fixed point” for a minimal block-chain representation as an executable mathematical specification.
+Please design the proper Functor based representation of a universal (general-enough) blockchain to begin with. Everything else will “naturally follow” from its structure, according to the classic “Data Dominates” principle.
+Please write down the minimal necessary and sufficient set of the core Algebraic Data Types (GADTs, Initial Algebras) that are enough to represent a principle-guided, Category Theory based proof-of-concept blockchain form the first principles, in a pure-functional subset of modern , using all the advanced type-system features.
+Please also examine some typical shitcoin implementation (ERC20 tokens) on Github in Solidity (which is a fucking abomination, even worse than PHP itself), to make sure that the only primitives they use are just basic arithmetic and send/receive, to validate our thesis that a minimal language, based on the simply-typed lambda calculus (not even full System F Omega) is just enough for everything involved in a “smart contract”.
+It is kind of amazing how bad and wrong Solidity is.
+The goal is to design a minimalistic library, similar to ZIO2 or Cats-effects, which is based on layered hierarchy of DSLs and the Interpreter pattern.
+To summarize: KRC/Miranda on STG-Machine is what it should have been right from the start.">
 
 
 <script type="application/ld+json">
@@ -126,7 +229,7 @@ First of all, every single modern blockchain implementation is an amateur crap, 
   "@type": "BlogPosting",
   "headline": "This is how",
   "name": "This is how",
-  "description": "There is a morning conversation with the most powerful free-tier LLM.\nLet\u0026rsquo;s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.\nFirst of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.\n",
+  "description": "There is a morning conversation with the most powerful free-tier LLM.\nLet\u0026rsquo;s do a deep research project, to re-implement a proper, mathematically rigorous and provable (using the findings of the Category Theory) proof-of-concept blockchain implementation from the first principles, right from the ground up.\nFirst of all, every single modern blockchain implementation is an amateur crap, full of idiotic design decisions, full of technical debt, made by an unqualified, Dunning-Kruger naive, amateur over-ambitious zealots. Literally everything, just like in the early versions of PGP, is just wrong.\nEthereum is, by definition, a PHP of blockchain technology.\nThe most stupid thing is the decision to use imperative languages for so-called smart contracts. This is major degeneracy by uneducated people who literally didn\u0026rsquo;t knew any better.\nAnother one level of stupidity is to use ad-hoc imperative data structures for the blockckain representation, which result in subsequent \u0026ldquo;forks\u0026rdquo; and \u0026ldquo;upgrades\u0026rdquo; to get the in-principle flawed data structures to be less wrong.\nThe imperative nature of the approach, in principle, produced all the expected problem from an imperative spaghetti codebase at all levels of abstraction.\nThere is how we will fix this mess (learning from their mistakes).\n### The Principles to follow.\nThe language for so-called Smart Contracts shall be a minimal, pure-functional, lazy one, such as David Turner\u0026rsquo;s KRC, which lately has been evolved to an advanced Miranda language.\nOne more time: David Turner\u0026rsquo;s KRC is enough for everything. This is the basic principle. Miranda is also a good foundation, but it is even too powerful and too expressive than necessary.\nThe evolved from KRC Miranda language added advanced features, such as polymorphic functions and parameterized types, which, arguably are not even necessary for so-called Smart Contracts.\nThe goal of advanced type system is to be able to express (formally define and check for correctness) actual representation and implementation the crucial, most fundamental mathematical notions of Ordering, Equality, Integral, etc as proper type-classes (or type-traits), which define a whole \u0026ldquo;families\u0026rdquo; of types that implement the necceary and sufficient abstract interfaces, like Eq, Ord, Integral, etc. These are absolutely necessary, along with the proper full numeric-tower (a hierarchy of numerical types in Scheme), but the user-facing language of actual \u0026ldquo;smart contracts\u0026rdquo; does not have to be powerful-enough to actually express (define) all these fundamental type-classes, but only to use thems. This approach of providing a small pure-functional language to the users (programmers) has been pioneered by Erlang, which literally was as simple as KRC (well, Prolog), augmented with network and process-related primitives, and, most importantly, extended with the pattern-matching on receive (primitive), and built-in send primitive.\nThis is exactly how an educated person would approach the problem \u0026ndash; augmenting a minimal pure-functional langauge with necessary primitives (including implicit parameters) and advanced features such as pattern-matching on \u0026ldquo;terms\u0026rdquo;. Erlang did it exactly right by having a very basic and simple \u0026ldquo;type-system\u0026rdquo; (it is actually dynamically typed) of terms and numbers (and bits and pids).\nSo, at the level of an actual user-facing language of writing \u0026ldquo;smart contracts\u0026rdquo; the approach is of a necessary and sufficient minimalism and strict mathematical purism (lazy, pure-functional, just like math itself), augmented with send/recieve (and other domain-specific) primitives.\nNotice that while we need some sequences primitives and proper sorting, we do not have to define the proper List Functor or properly generalized sequences in the language itself, but can export carefully choosen minimal set of primitives, which under the hood adhere to the necessary Functor and Monadic laws, etc.\nAgain, we absolutely adhere to the principles and re-use the last 50 years of the Pure-Functional Lazy language research, especially how modern Haskell evolved a proper hierarchy of fundamental type-classes for all the fundamental mathematical notions and relations, but we do not have to provide the ability to define these in the user-facing language for writing smart contracts.\nWe must, however, follow all the \u0026ldquo;laws\u0026rdquo; and structural constraints without naming them or even polluting the conceptual namespace.\nYes, we need sequences and sorting for smart contracts, but we can provide a minimal set of pre-defined primitive functions and syntactic forms, just like Erlang did.\nThe implementation of a VM is, of course, the classic, well-researched STG-Machine, not an ad-hoc amateur imperative JVM-like amateur crap.\nThere is another set of idea to explore: The Miranda language actually compiles to just 3 combinators, which is absolutely the way to implement the \u0026ldquo;gas\u0026rdquo; and other VM mettering, in principle.\nHaskell compiles (desugars) to the System F Omega intermediate representation, and the Instruction set of the GHC\u0026rsquo;s STG Machine is just a half-a-dozen data constructors.\nFor the actual block-chain data representation (data structures), any block-chain, in principle, is a Functor (an immutable, persistent tree), augmented with necessary checksums. All the operations, again, in principle, are Natural Transformations, which preserve the underlying structure.\nOne more time: an immutable, persistent Functor with a corresponding Initial Algebra and a set of Natural Transformations, no more, no less.\nModeling a whole block-chain from the first principles shall simplify the code to its mathematical executable specification, reduce the amount of code by several orders of magnitude (again, to a executable mathematical specs) and even approach the theoretical perfection (a structural fixed point) when nothing can be removed or further streamlined or simplified, just like certain implementations of the core standard modules (such as List or Ord) of the modern Haskell language (or Ocaml\u0026rsquo;s standard library, which reads as a textbook code).\nThe whole \u0026ldquo;block-chain\u0026rdquo; can be as small and clear as (parts of) the Haskell prelude. This is the ultimate goal.\nWe, however, have to learn from the mistakes of the idiots and form the rare, evolved insights and discoveries or the last 20 years of amateur struggles with imperative block-chain implementations.\nThe structure is still, ultimately, a Functor of a persistent, immutable tree-like (recursive) structure, but some practical optimizations have been developed (discovered). This does not imply more code, but \u0026ldquo;just right\u0026rdquo; structure and better checksums.\nPlease examine and follow the online articles and the corresponding source code on Github as reference implementations, to synthetize a \u0026ldquo;just right\u0026rdquo;, \u0026ldquo;structural fixed point\u0026rdquo; for a minimal block-chain representation as an executable mathematical specification.\nPlease design the proper Functor based representation of a universal (general-enough) blockchain to begin with. Everything else will \u0026ldquo;naturally follow\u0026rdquo; from its structure, according to the classic \u0026ldquo;Data Dominates\u0026rdquo; principle.\nPlease write down the minimal necessary and sufficient set of the core Algebraic Data Types (GADTs, Initial Algebras) that are enough to represent a principle-guided, Category Theory based proof-of-concept blockchain form the first principles, in a pure-functional subset of modern , using all the advanced type-system features.\nPlease also examine some typical shitcoin implementation (ERC20 tokens) on Github in Solidity (which is a fucking abomination, even worse than PHP itself), to make sure that the only primitives they use are just basic arithmetic and send/receive, to validate our thesis that a minimal language, based on the simply-typed lambda calculus (not even full System F Omega) is just enough for everything involved in a \u0026ldquo;smart contract\u0026rdquo;.\nIt is kind of amazing how bad and wrong Solidity is.\nThe goal is to design a minimalistic library, similar to ZIO2 or Cats-effects, which is based on layered hierarchy of DSLs and the Interpreter pattern.\nTo summarize: KRC/Miranda on STG-Machine is what it should have been right from the start.\n",
   "keywords": [
     "AI", "LLM", "bullshit"
   ],
@@ -201,7 +304,7 @@ First of all, every single modern blockchain implementation is an amateur crap, 
     </h1>
     <div class="post-meta">
 
-<span title='2026-04-14 00:00:00 +0545 +0545'>April 14, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+<span title='2026-04-14T00:00:00+05:45'>April 14, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
 
 </div>
   </header> 
@@ -454,22 +557,38 @@ This approach of providing a small pure-functional language to the users (progra
             menu.scrollLeft = parseInt(scrollPosition, 10);
         }
         
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
-            e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -481,14 +600,20 @@ This approach of providing a small pure-functional language to the users (progra
 </script>
 <script>
     var toplink = document.getElementById("top-link");
-    window.onscroll = function () {
-        const scrollThreshold = window.innerHeight;
-        if (document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold) {
-            toplink.classList.remove("hidden");
-        } else {
-            toplink.classList.add("hidden");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
