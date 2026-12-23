@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Emergent Behaviors | Notes from the digital underground by Lngnmn</title>
+<meta name="description" content="
+Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren&rsquo;t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).
+
+So I have seen this, even with a crappy free-tier model.
+I also got a literally super-human code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.">
+<meta name="author" content="lngnmn2@yahoo.com">
+<link rel="canonical" href="https://lngnmn2.github.io/articles/emergent-behaviors/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
+<meta name="theme-color" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/emergent-behaviors/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300&display=swap" rel="stylesheet">
+<style>
+font-family: 'Noto Serif', serif;
+font-family: 'Noto Sans', sans-serif;
+font-family: 'Source Code Pro', monospace;
+</style>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><meta property="og:url" content="https://lngnmn2.github.io/articles/emergent-behaviors/">
+  <meta property="og:site_name" content="Notes from the digital underground by Lngnmn">
+  <meta property="og:title" content="Emergent Behaviors">
+  <meta property="og:description" content="Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren’t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).
+So I have seen this, even with a crappy free-tier model.
+I also got a literally super-human code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="articles">
+    <meta property="article:published_time" content="2026-12-23T00:00:00+05:45">
+    <meta property="article:modified_time" content="2026-12-23T14:10:46+05:45">
+    <meta property="article:tag" content="FP">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="LLM">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Emergent Behaviors">
+  <meta name="twitter:description" content="Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren’t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).
+So I have seen this, even with a crappy free-tier model.
+I also got a literally super-human code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Articles",
+      "item": "https://lngnmn2.github.io/articles/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Emergent Behaviors",
+      "item": "https://lngnmn2.github.io/articles/emergent-behaviors/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Emergent Behaviors",
+  "name": "Emergent Behaviors",
+  "description": " Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren\u0026rsquo;t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).\nSo I have seen this, even with a crappy free-tier model.\nI also got a literally super-human code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.\n",
+  "keywords": [
+    "FP", "AI", "LLM"
+  ],
+  "articleBody": " Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren’t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).\nSo I have seen this, even with a crappy free-tier model.\nI also got a literally super-human code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.\nThe amazing fact is that it spewed out the code way above an ordinary human abilities, and the sheer brute-force that produced the code is absolutely overwhelming and “cosmic”.\nWell, a lot of moving electrons were involved, a lot of heat has been produced, so, it is “cosmic”, indeed.\nThere are some major principles which apparently have been mimicked (I cannot say “applied”, since it just cannot, and the result does not prove that it can).\nBut, of course, the tokens, which are already in the context, influence and even “partially determine” which tokens will be produced next. This fact is just a fact.\nIt is that all the current explanations of this fact are nothing but a pretentious abstract bullshit. The brackprop alters the “nested” tensors (which represent a giant DAG made out of weights of tokens). The standardized inference algorithm “runs” the tensors and the next token “come out”. That is all what we know for sure.\nSo,\nUse the vocabulary of the Domain Experts (DDD) to capture and define the Domain Concepts One Concept -\u003e One Module -\u003e One Abstract Data Type (an Abstract Interface) -\u003e One Algebraic Data Type (representation) One-to-one correspondence between the layers of complexity of the Problem Domain and the layers of the embedded DSLs. Extreme separation-of-concerns, extreme loose-coupling -\u003e extreme modularity -\u003e stateless abstract interfaces -\u003e extreme testability. Some more semantic constraints, I won’t share them. Those who read Liskov, Bird, Sussman, Clarkson, Kiczales, Cockburn, would understand what to ask. And OCaml is what CLU failed to become.\nAgain, the slop generator did not carry out any of the instructions (the tokens happened to be “close-enough”), but the amount of code in its training data (they constantly fed all the user’s slop back in as a new training data) produced the result that mimic the semantic understanding, by operating only at the level of syntax, names and the implicit code structure (tokens only).\nThe most amazing and astonishing fact is that it managed to come all the way from the “right words” to modules, to interfaces, to functions, with the proper naming and conceptual correspondence both in the structure and in the names being used systematically and consistently across all the layers, without any awareness or knowledge whatsoever – just out of the weights.\nUnlike fucking Java, OCaml is less fucking rigid scholastically verbose and requires way less elaborate verbiage and “ritualistic ceremony”, and, unlike Scheme, which is just another extreme, it actually uses the Algebraic Data Types and pattern-matches against these universal structural shapes.\nOkay, now what? I do not see who would pay for this, and Jane Street could do all this even better and faster, given their decades of combined expertise.\nAnd no, no “meaty” programmer will ever stand a chance. It is over.\n",
+  "wordCount" : "543",
+  "inLanguage": "en",
+  "datePublished": "2026-12-23T00:00:00+05:45",
+  "dateModified": "2026-12-23T14:10:46+05:45",
+  "author":[{
+    "@type": "Person",
+    "name": "lngnmn2@yahoo.com"
+  }],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lngnmn2.github.io/articles/emergent-behaviors/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Notes from the digital underground by Lngnmn",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lngnmn2.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://lngnmn2.github.io/" accesskey="h" title="Notes from the digital underground by Lngnmn (Alt + H)">Notes from the digital underground by Lngnmn</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://lngnmn2.github.io/about/" title="About me.">
+                    <span>About me.</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Emergent Behaviors
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-12-23T00:00:00+05:45'>December 23, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><blockquote>
+<p>Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren&rsquo;t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).</p>
+</blockquote>
+<p>So I have seen this, even with a crappy free-tier model.</p>
+<p>I also got a literally <em>super-human</em> code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.</p>
+<p>The amazing fact is that it spewed out the code way above an ordinary human abilities, and the sheer brute-force that produced the code is absolutely overwhelming and &ldquo;cosmic&rdquo;.</p>
+<p>Well, a lot of moving electrons were involved, a lot of heat has been produced, so, it is &ldquo;cosmic&rdquo;, indeed.</p>
+<p>There are some major principles which apparently have been mimicked (I cannot say &ldquo;applied&rdquo;, since it just cannot, and the result does not prove that it can).</p>
+<p>But, of course, the tokens, which are already in the context, influence and even &ldquo;<em>partially determine</em>&rdquo;  which tokens will be produced next. This fact is just a fact.</p>
+<p>It is that all the current explanations of this fact are nothing but a pretentious abstract bullshit. The brackprop alters the &ldquo;nested&rdquo; tensors (which represent a giant DAG made out of weights of tokens). The standardized inference algorithm &ldquo;runs&rdquo; the tensors and the next token &ldquo;come out&rdquo;. That is all what we know for sure.</p>
+<p>So,</p>
+<ul>
+<li>Use the vocabulary of the Domain Experts (DDD) to capture and define the Domain Concepts</li>
+<li>One Concept -&gt; One Module -&gt; One Abstract Data Type (an Abstract Interface) -&gt; One Algebraic Data Type (representation)</li>
+<li>One-to-one correspondence between the layers of complexity of the Problem Domain and the layers of the embedded DSLs.</li>
+<li>Extreme separation-of-concerns, extreme loose-coupling -&gt; extreme modularity -&gt; stateless abstract interfaces -&gt; extreme testability.</li>
+<li>Some more semantic constraints, I won&rsquo;t share them.</li>
+</ul>
+<p>Those who read Liskov, Bird, Sussman, Clarkson, Kiczales, Cockburn, would understand what to ask. And OCaml is what CLU failed to become.</p>
+<p>Again, the slop generator did not carry out any of the instructions (the tokens happened to be &ldquo;close-enough&rdquo;), but the amount of code in its training data (they constantly fed all the user&rsquo;s slop back in as a new training data) produced the result that <em>mimic</em> the semantic understanding, by operating only at the level of syntax, names and the implicit code structure (<em>tokens only</em>).</p>
+<p>The most amazing and astonishing fact is that it managed to come all the way from the &ldquo;right words&rdquo; to modules, to interfaces, to functions, with the proper naming and conceptual correspondence both in the structure and in the names being used <em>systematically and consistently across all the layers</em>, without any awareness or knowledge whatsoever &ndash; just out of the weights.</p>
+<p>Unlike fucking Java, OCaml is less fucking rigid scholastically verbose and requires way less elaborate verbiage and  &ldquo;ritualistic ceremony&rdquo;, and, unlike Scheme, which is just another extreme, it actually uses the Algebraic Data Types and pattern-matches against these universal structural shapes.</p>
+<p>Okay, now what? I do not see who would pay for this, and Jane Street could do all this even better and faster, given their decades of combined expertise.</p>
+<p>And no, no  &ldquo;meaty&rdquo; programmer will ever stand a chance. It is over.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lngnmn2.github.io/tags/fp/">FP</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/ai/">AI</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/llm/">LLM</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lngnmn2.github.io/">Notes from the digital underground by Lngnmn</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>

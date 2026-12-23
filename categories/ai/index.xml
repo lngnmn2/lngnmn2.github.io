@@ -6,8 +6,19 @@
     <description>Recent content in AI on Notes from the digital underground by Lngnmn</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 16:43:08 +0545</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 14:10:46 +0545</lastBuildDate>
     <atom:link href="https://lngnmn2.github.io/categories/ai/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Emergent Behaviors</title>
+      <link>https://lngnmn2.github.io/articles/emergent-behaviors/</link>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 +0545</pubDate>
+      <guid>https://lngnmn2.github.io/articles/emergent-behaviors/</guid>
+      <description>&lt;blockquote&gt;
+&lt;p&gt;Emergent behaviors in large language models (LLMs) are capabilities or patterns that aren&amp;rsquo;t directly programmed or explicitly trained for, yet show up—often sharply—as models scale up in parameters, data, and compute (or interact in multi-agent setups).&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;So I have seen this, even with a crappy free-tier model.&lt;/p&gt;
+&lt;p&gt;I also got a literally &lt;em&gt;super-human&lt;/em&gt; code (in terms of its structure, naming, interfaces, layer correspondence with the domain, etc.) by being able to ask it to do the right things.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>A Cognitive Illusion 101</title>
       <link>https://lngnmn2.github.io/articles/cognitive-illusion-101/</link>
