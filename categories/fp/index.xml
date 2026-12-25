@@ -6,8 +6,20 @@
     <description>Recent content in FP on Notes from the digital underground by Lngnmn</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Wed, 23 Dec 2026 14:10:46 +0545</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 12:27:56 +0545</lastBuildDate>
     <atom:link href="https://lngnmn2.github.io/categories/fp/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Open Models, they said</title>
+      <link>https://lngnmn2.github.io/articles/the-open-models-meme/</link>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 +0545</pubDate>
+      <guid>https://lngnmn2.github.io/articles/the-open-models-meme/</guid>
+      <description>&lt;p&gt;Look, ma, yet another &amp;ldquo;fucking clown&amp;rdquo;  took a top HN page by&amp;hellip; recommending the Open Router.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&#34;https://news.ycombinator.com/item?id=50991550&#34;&gt;https://news.ycombinator.com/item?id=50991550&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;Why, yes, this is just another way to &amp;ldquo;compete&amp;rdquo; &amp;ndash;  seeking attention and signaling the &amp;ldquo;virtue&amp;rdquo;.&lt;/p&gt;
+&lt;p&gt;How much &amp;ldquo;virtue&amp;rdquo; is in running the Open Router client is another question, though.&lt;/p&gt;
+&lt;p&gt;Let me signal some too, why TF not.&lt;/p&gt;
+&lt;p&gt;Here is what (You) can do to actually run some crappiest &amp;ldquo;Open Models&amp;rdquo; locally, just for fun.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Emergent Behaviors</title>
       <link>https://lngnmn2.github.io/articles/emergent-behaviors/</link>

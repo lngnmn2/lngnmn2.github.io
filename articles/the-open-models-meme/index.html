@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<title>Open Models, they said | Notes from the digital underground by Lngnmn</title>
+<meta name="description" content="Look, ma, yet another &ldquo;fucking clown&rdquo;  took a top HN page by&hellip; recommending the Open Router.
+https://news.ycombinator.com/item?id=50991550
+Why, yes, this is just another way to &ldquo;compete&rdquo; &ndash;  seeking attention and signaling the &ldquo;virtue&rdquo;.
+How much &ldquo;virtue&rdquo; is in running the Open Router client is another question, though.
+Let me signal some too, why TF not.
+Here is what (You) can do to actually run some crappiest &ldquo;Open Models&rdquo; locally, just for fun.">
+<meta name="author" content="lngnmn2@yahoo.com">
+<link rel="canonical" href="https://lngnmn2.github.io/articles/the-open-models-meme/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fa137fc3b5bc1e37cd7eb69615011a75f00c89763e023659a5336c5eef8aebf.css" integrity="sha256-D6E3/DtbweN81&#43;tpYVARp18AyJdj4CNlmlM2xe74rr8=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://lngnmn2.github.io/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://lngnmn2.github.io/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://lngnmn2.github.io/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://lngnmn2.github.io/apple-touch-icon.png">
+<meta name="theme-color" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://lngnmn2.github.io/articles/the-open-models-meme/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@300&display=swap" rel="stylesheet">
+<style>
+font-family: 'Noto Serif', serif;
+font-family: 'Noto Sans', sans-serif;
+font-family: 'Source Code Pro', monospace;
+</style>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+<script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script><meta property="og:url" content="https://lngnmn2.github.io/articles/the-open-models-meme/">
+  <meta property="og:site_name" content="Notes from the digital underground by Lngnmn">
+  <meta property="og:title" content="Open Models, they said">
+  <meta property="og:description" content="Look, ma, yet another “fucking clown” took a top HN page by… recommending the Open Router.
+https://news.ycombinator.com/item?id=50991550
+Why, yes, this is just another way to “compete” – seeking attention and signaling the “virtue”.
+How much “virtue” is in running the Open Router client is another question, though.
+Let me signal some too, why TF not.
+Here is what (You) can do to actually run some crappiest “Open Models” locally, just for fun.">
+  <meta property="og:locale" content="en_us">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="articles">
+    <meta property="article:published_time" content="2026-12-25T00:00:00+05:45">
+    <meta property="article:modified_time" content="2026-12-25T12:27:56+05:45">
+    <meta property="article:tag" content="FP">
+    <meta property="article:tag" content="AI">
+    <meta property="article:tag" content="LLM">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Open Models, they said">
+  <meta name="twitter:description" content="Look, ma, yet another “fucking clown” took a top HN page by… recommending the Open Router.
+https://news.ycombinator.com/item?id=50991550
+Why, yes, this is just another way to “compete” – seeking attention and signaling the “virtue”.
+How much “virtue” is in running the Open Router client is another question, though.
+Let me signal some too, why TF not.
+Here is what (You) can do to actually run some crappiest “Open Models” locally, just for fun.">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Articles",
+      "item": "https://lngnmn2.github.io/articles/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Open Models, they said",
+      "item": "https://lngnmn2.github.io/articles/the-open-models-meme/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Open Models, they said",
+  "name": "Open Models, they said",
+  "description": "Look, ma, yet another \u0026ldquo;fucking clown\u0026rdquo; took a top HN page by\u0026hellip; recommending the Open Router.\nhttps://news.ycombinator.com/item?id=50991550\nWhy, yes, this is just another way to \u0026ldquo;compete\u0026rdquo; \u0026ndash; seeking attention and signaling the \u0026ldquo;virtue\u0026rdquo;.\nHow much \u0026ldquo;virtue\u0026rdquo; is in running the Open Router client is another question, though.\nLet me signal some too, why TF not.\nHere is what (You) can do to actually run some crappiest \u0026ldquo;Open Models\u0026rdquo; locally, just for fun.\n",
+  "keywords": [
+    "FP", "AI", "LLM"
+  ],
+  "articleBody": "Look, ma, yet another “fucking clown” took a top HN page by… recommending the Open Router.\nhttps://news.ycombinator.com/item?id=50991550\nWhy, yes, this is just another way to “compete” – seeking attention and signaling the “virtue”.\nHow much “virtue” is in running the Open Router client is another question, though.\nLet me signal some too, why TF not.\nHere is what (You) can do to actually run some crappiest “Open Models” locally, just for fun.\nThe emphasis on fun is intentional, because \u003c 60Gb models are literal toys, suitable only for recreational purposes (or shitposting on /pol/ or HN, trying to look “smart”).\nFull F16 DeepSeek V4.1 or whatever, could be slightly better, but that requires actual H200s.\nSo, to run a funny cognitive illusion producer locally (an open “intelligence” simulator), one could leverage whatever crappy hardware one has.\nI am poorfag, so I use a well-chosen crappy Intel based consumer laptops.\nTo be able to have anything at all (You) need at least 32Gb of ram, and preferably, the “soldered” one – Intel’s crappy version of Apples’s Unified Memory– some RAM is soldered to the SoC, some models have it right on the CPU die – the Intel’s Core Ultras 2XXV (note that V) – these are good ones.\nAnother key part is that your CPU must include an integrated NPU (which has meme marketing gimmick of having a 50 TFlops or something). That pieces of silicon just executes your matrix operations faster. An order of magnitude faster than a plain CPU, I shit you not.\nThere is a problem, however – to run on TPU you have to have the full tensors loaded in the RAM (while CPU calculations can utilize mmap and caches), so you will get fucked with models which are larger than approximately 28 GB – your system will puke .\nThere are also very cool AMD Ryzen AI MAX 4xx ones, with actual 4-channel DDR ram on the SoC – server-like tech, but they cost almost as comparable Macbooks Pro. By the way, they can run only AVX512 (but do it really fast). They have some NPUs but nothing supports them.\nThere is a catch – all the gaming consumer laptops with some 4Gb (or even 8Gb) consumer Nvidia GPUs are trash for running LLMs for the very same reasons – nothing will fit in the GPUs memory, so do not even bother.\nSo, first you try to squeze everything from your crappy consumer CPU.\nIntel has been pushing their hybrid architectures, so you do not have any AVX512 support, since the crappy “efficiency” Atom cores does not implement it. That means AVX2 only.\nTo have at least some code to run on AVX2 instruction set you need an Intel’s own compiler and the libraries.\nAfter some sorcery and spell invocation (You) would have a CPU only backed, allegedly running on AVX2, Intel’s own OpenMP implementation and Intel’s own mathematical library, which utilizes at least some parallel algorithms.\nlngnmn2@localhost /opt/llama.cpp/build/bin $ ldd libggml-cpu.so.1.3.0 linux-vdso.so.1 (0x00007fee627a9000) libimf.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libimf.so (0x00007fee61e00000) libm.so.6 =\u003e /usr/lib64/libm.so.6 (0x00007fee622e3000) libggml-base.so.1 =\u003e /opt/llama.cpp/build/bin/libggml-base.so.1 (0x00007fee61cc5000) libmkl_intel_lp64.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_lp64.so.3 (0x00007fee60a00000) libmkl_intel_thread.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_thread.so.3 (0x00007fee5e000000) libmkl_core.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_core.so.3 (0x00007fee59c00000) libsvml.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libsvml.so (0x00007fee58200000) libirng.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libirng.so (0x00007fee61bcf000) libstdc++.so.6 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so.6 (0x00007fee57e00000) libgcc_s.so.1 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so.1 (0x00007fee62728000) libintlc.so.5 =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libintlc.so.5 (0x00007fee61b6c000) libiomp5.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libiomp5.so (0x00007fee57800000) libc.so.6 =\u003e /usr/lib64/libc.so.6 (0x00007fee57400000) /lib64/ld-linux-x86-64.so.2 (0x00007fee627ab000) libdl.so.2 =\u003e /usr/lib64/libdl.so.2 (0x00007fee62721000) libpthread.so.0 =\u003e /usr/lib64/libpthread.so.0 (0x00007fee6271c000) librt.so.1 =\u003e /usr/lib64/librt.so.1 (0x00007fee62715000)\nThis will be able to run all the Q8_0 (running lesser quantization is like watching tiktok videos for educational purposes) models that can be loaded using mmap – all the Gemma/Qwen/Muse/Mistral, which is all you can actually hope for.\nThere is another step – Intel’s OpenCL. This is just a meme – it runs matrix operation on the iGPU, but transferring the data and the results back and forth (like PyTorch does with Cuda).\nFor that you also need Intel’s compilers, libraries and the /runtime – the whole fucking stack (level_zero, intel-graphics-compiler, intel-compute-runtime and their dependencies).\nNotice the libOpenCL. and the libiomp5. They do the trick.\nlngnmn2@localhost /opt/llama.cpp/build/bin $ ldd libggml-opencl.so.1.3.0 linux-vdso.so.1 (0x00007f63948d0000) libimf.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libimf.so (0x00007f6393e00000) libm.so.6 =\u003e /usr/lib64/libm.so.6 (0x00007f639476a000) libggml-base.so.1 =\u003e /opt/llama.cpp/build/bin/libggml-base.so.1 (0x00007f63942c5000) libOpenCL.so.1 =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libOpenCL.so.1 (0x00007f6394753000) libmkl_intel_lp64.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_lp64.so.3 (0x00007f6392c00000) libmkl_intel_thread.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_thread.so.3 (0x00007f6390200000) libmkl_core.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_core.so.3 (0x00007f638be00000) libsvml.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libsvml.so (0x00007f638a400000) libirng.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libirng.so (0x00007f6393d0a000) libstdc++.so.6 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so.6 (0x00007f638a000000) libgcc_s.so.1 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so.1 (0x00007f6394719000) libintlc.so.5 =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libintlc.so.5 (0x00007f6392b9d000) libiomp5.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libiomp5.so (0x00007f6389a00000) libc.so.6 =\u003e /usr/lib64/libc.so.6 (0x00007f6389600000) /lib64/ld-linux-x86-64.so.2 (0x00007f63948d2000) libdl.so.2 =\u003e /usr/lib64/libdl.so.2 (0x00007f6394712000) libpthread.so.0 =\u003e /usr/lib64/libpthread.so.0 (0x00007f639470d000) librt.so.1 =\u003e /usr/lib64/librt.so.1 (0x00007f6394708000)\nThis gives you a solid 3x over the CPU (AVX2). This is something, but mostly in dopamine.\nOK, lets get serious and have SYCL.\nYes, a crappy Arc iGPUs are partially supported – they can actually run the f32 matrix operations on that meme NPU. The only real ones are /the 5th Gen, which are available only in the 3xxH series.\nSYCL is a serious thing – it is a full compiler stack which actually compiles the code for the NPUs (and Intel’s GPUs). The llama’s suppot of it is crap, though.\nlngnmn2@localhost /opt/llama.cpp/build-sycl/bin $ ldd libggml-sycl.so.1.3.0 linux-vdso.so.1 (0x00007fadc69c0000) libimf.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libimf.so (0x00007fadc0600000) libm.so.6 =\u003e /usr/lib64/libm.so.6 (0x00007fadc0ae3000) libggml-base.so.1 =\u003e /opt/llama.cpp/build-sycl/bin/libggml-base.so.1 (0x00007fadc04c4000) libze_loader.so.1 =\u003e /usr/lib64/libze_loader.so.1 (0x00007fadc03e3000) libdnnl.so.3 =\u003e /usr/lib64/libdnnl.so.3 (0x00007fadbca00000) libsycl.so.9 =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libsycl.so.9 (0x00007fadbc000000) libtbb.so.12 =\u003e /usr/lib64/libtbb.so.12 (0x00007fadc690a000) libmkl_sycl_blas.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_blas.so.6 (0x00007fadb7e00000) libmkl_intel_ilp64.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_ilp64.so.3 (0x00007fadb6e00000) libmkl_intel_thread.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_thread.so.3 (0x00007fadb4400000) libmkl_core.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_core.so.3 (0x00007fadb0000000) libiomp5.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libiomp5.so (0x00007fadafa00000) libmkl_sycl_lapack.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_lapack.so.6 (0x00007fadade00000) libmkl_sycl_dft.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_dft.so.6 (0x00007fadab200000) libmkl_sycl_sparse.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_sparse.so.6 (0x00007fada7800000) libmkl_sycl_rng.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_rng.so.6 (0x00007fada3a00000) libmkl_sycl_stats.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_stats.so.6 (0x00007fada2c00000) libmkl_sycl_vm.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_vm.so.6 (0x00007fada0400000) libmkl_sycl_data_fitting.so.6 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_data_fitting.so.6 (0x00007fad9fc00000) libmkl_intel_lp64.so.3 =\u003e /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_lp64.so.3 (0x00007fad9ea00000) libsvml.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libsvml.so (0x00007fad9d000000) libirng.so =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libirng.so (0x00007fadc02ed000) libstdc++.so.6 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so.6 (0x00007fad9cc00000) libgcc_s.so.1 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so.1 (0x00007fadc68ce000) libintlc.so.5 =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libintlc.so.5 (0x00007fadc028a000) libOpenCL.so.1 =\u003e /opt/intel/oneapi/compiler/2026.3/lib/libOpenCL.so.1 (0x00007fadc0acc000) libc.so.6 =\u003e /usr/lib64/libc.so.6 (0x00007fad9c800000) /lib64/ld-linux-x86-64.so.2 (0x00007fadc69c2000) libcblas.so.3 =\u003e /lib64/libcblas.so.3 (0x00007fad9c000000) libgomp.so.1 =\u003e /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgomp.so.1 (0x00007fadbc990000) libdl.so.2 =\u003e /usr/lib64/libdl.so.2 (0x00007fadc0ac7000) libpthread.so.0 =\u003e /usr/lib64/libpthread.so.0 (0x00007fadc0ac2000) librt.so.1 =\u003e /usr/lib64/librt.so.1 (0x00007fadc0abd000)\nAaaand wallah, just like that… but only small crappy models that can be loaded into the RAM. No mmap for (You).\nA 64GB system with 3xxH CPU will be able to run old crappy “Qwen-Coder” models at reasonable speed. a 192Gb AMD Ryzen AI MAX 4xx… Ok, there is only one HP laptop on the market.\nHere are some non-bullshit benchmarks (tokens per second, modulo whatever crap an “open” models will spew out).\nmodel size params backend ngl fa test t/s gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 0 0 pp512 14.66 ± 0.56 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 0 0 pp2048 13.17 ± 0.08 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 0 0 tg128 1.81 ± 0.01 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 0 1 pp512 13.73 ± 0.07 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 0 1 pp2048 13.22 ± 0.01 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 0 1 tg128 1.83 ± 0.01 and then\nmodel size params backend ngl fa test t/s gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 99 0 pp512 47.04 ± 0.01 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 99 0 pp2048 45.48 ± 0.00 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 99 0 tg128 3.44 ± 0.00 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 99 1 pp512 42.57 ± 0.06 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 99 1 pp2048 35.92 ± 0.02 gemma4 12B BF16 22.18 GiB 11.91 B OpenCL 99 1 tg128 3.15 ± 0.01 and finally\nmodel size params backend ngl fa test t/s gemma4 12B BF16 22.18 GiB 11.91 B SYCL 99 0 pp512 156.36 ± 0.11 gemma4 12B BF16 22.18 GiB 11.91 B SYCL 99 0 pp2048 149.03 ± 2.33 gemma4 12B BF16 22.18 GiB 11.91 B SYCL 99 0 tg128 2.08 ± 0.00 gemma4 12B BF16 22.18 GiB 11.91 B SYCL 99 1 pp512 152.91 ± 1.32 gemma4 12B BF16 22.18 GiB 11.91 B SYCL 99 1 pp2048 134.12 ± 2.13 gemma4 12B BF16 22.18 GiB 11.91 B SYCL 99 1 tg128 2.07 ± 0.01 And no, Chudie, that financed crappy 16Gb MacBook PRO (lol) you are constantly flashing in every single coffeeshop won’t do it, and these Q4_0_LMAO quntizations every major producer is making for (You) will only increase your continuous iToddler consumer embarrassment, not even with the libggml-metal.so.1.3.0 – your ReactJS enhanced OS takes half of the RAM.\n",
+  "wordCount" : "1384",
+  "inLanguage": "en",
+  "datePublished": "2026-12-25T00:00:00+05:45",
+  "dateModified": "2026-12-25T12:27:56+05:45",
+  "author":[{
+    "@type": "Person",
+    "name": "lngnmn2@yahoo.com"
+  }],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://lngnmn2.github.io/articles/the-open-models-meme/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Notes from the digital underground by Lngnmn",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://lngnmn2.github.io/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav">
+        <div class="logo">
+            <a href="https://lngnmn2.github.io/" accesskey="h" title="Notes from the digital underground by Lngnmn (Alt + H)">Notes from the digital underground by Lngnmn</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://lngnmn2.github.io/about/" title="About me.">
+                    <span>About me.</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Open Models, they said
+    </h1>
+    <div class="post-meta">
+
+<span title='2026-12-25T00:00:00+05:45'>December 25, 2026</span>&nbsp;·&nbsp;<span>lngnmn2@yahoo.com</span>
+
+</div>
+  </header> 
+  <div class="post-content md-content"><p>Look, ma, yet another &ldquo;fucking clown&rdquo;  took a top HN page by&hellip; recommending the Open Router.</p>
+<p><a href="https://news.ycombinator.com/item?id=50991550">https://news.ycombinator.com/item?id=50991550</a></p>
+<p>Why, yes, this is just another way to &ldquo;compete&rdquo; &ndash;  seeking attention and signaling the &ldquo;virtue&rdquo;.</p>
+<p>How much &ldquo;virtue&rdquo; is in running the Open Router client is another question, though.</p>
+<p>Let me signal some too, why TF not.</p>
+<p>Here is what (You) can do to actually run some crappiest &ldquo;Open Models&rdquo; locally, just for fun.</p>
+<p>The emphasis on fun is intentional, because <em>&lt; 60Gb</em> models are literal toys, suitable only for recreational purposes (or shitposting on <code>/pol/</code> or <code>HN</code>, trying to look &ldquo;smart&rdquo;).</p>
+<p>Full <em>F16</em> DeepSeek V4.1 or whatever, could be slightly better, but that requires actual H200s.</p>
+<p>So, to run a funny cognitive illusion producer locally (an open &ldquo;intelligence&rdquo; simulator), one could leverage whatever crappy hardware one has.</p>
+<p>I am poorfag, so I use a well-chosen crappy Intel based consumer laptops.</p>
+<p>To be able to have anything at all (You) need <em>at least</em> 32Gb of ram, and preferably, the &ldquo;soldered&rdquo; one &ndash; Intel&rsquo;s crappy version of Apples&rsquo;s Unified Memory&ndash; some  RAM is soldered to the SoC, some models have it right on the CPU die &ndash; the Intel&rsquo;s Core Ultras 2XXV (note that <code>V</code>) &ndash; these are good ones.</p>
+<p>Another key part is that your CPU must include an integrated NPU (which has meme marketing gimmick of having a 50 TFlops or something). That pieces of silicon just executes your matrix operations faster. An order of magnitude faster than a plain CPU, I shit you not.</p>
+<p>There is a problem, however &ndash; to run on TPU you have to have the full tensors loaded in the RAM (while CPU calculations can utilize <code>mmap</code> and caches), so you will get fucked with models which are larger than approximately 28 GB &ndash; your system will puke .</p>
+<p>There are also very cool AMD Ryzen AI MAX 4xx ones, with actual 4-channel DDR ram on the SoC &ndash; server-like tech, but they cost almost as comparable Macbooks Pro. By the way, they can run only AVX512 (but do it really fast). They have some NPUs but nothing supports them.</p>
+<p>There is a catch &ndash; all the gaming consumer laptops with some 4Gb (or even 8Gb) consumer Nvidia GPUs are trash for running LLMs for the very same reasons &ndash; nothing will fit in the GPUs memory, so do not even bother.</p>
+<p>So, first you try to squeze everything from your crappy consumer CPU.</p>
+<p>Intel  has been pushing their hybrid architectures, so you do not have any AVX512 support, since the crappy &ldquo;efficiency&rdquo; Atom cores does not implement it. That means AVX2 only.</p>
+<p>To have at least some code to run on AVX2 instruction set you need an Intel&rsquo;s  own compiler <em>and the libraries</em>.</p>
+<p>After some sorcery and spell invocation (You) would have a CPU only backed, allegedly running on AVX2, Intel&rsquo;s own OpenMP implementation and Intel&rsquo;s own mathematical library, which utilizes at least some parallel algorithms.</p>
+<blockquote>
+<p>lngnmn2@localhost /opt/llama.cpp/build/bin $ ldd libggml-cpu.so.1.3.0
+linux-vdso.so.1 (0x00007fee627a9000)
+libimf.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libimf.so (0x00007fee61e00000)
+libm.so.6 =&gt; /usr/lib64/libm.so.6 (0x00007fee622e3000)
+libggml-base.so.1 =&gt; /opt/llama.cpp/build/bin/libggml-base.so.1 (0x00007fee61cc5000)
+libmkl_intel_lp64.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_lp64.so.3 (0x00007fee60a00000)
+libmkl_intel_thread.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_thread.so.3 (0x00007fee5e000000)
+libmkl_core.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_core.so.3 (0x00007fee59c00000)
+libsvml.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libsvml.so (0x00007fee58200000)
+libirng.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libirng.so (0x00007fee61bcf000)
+libstdc++.so.6 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so.6 (0x00007fee57e00000)
+libgcc_s.so.1 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so.1 (0x00007fee62728000)
+libintlc.so.5 =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libintlc.so.5 (0x00007fee61b6c000)
+libiomp5.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libiomp5.so (0x00007fee57800000)
+libc.so.6 =&gt; /usr/lib64/libc.so.6 (0x00007fee57400000)
+/lib64/ld-linux-x86-64.so.2 (0x00007fee627ab000)
+libdl.so.2 =&gt; /usr/lib64/libdl.so.2 (0x00007fee62721000)
+libpthread.so.0 =&gt; /usr/lib64/libpthread.so.0 (0x00007fee6271c000)
+librt.so.1 =&gt; /usr/lib64/librt.so.1 (0x00007fee62715000)</p>
+</blockquote>
+<p>This will be able to run all the <code>Q8_0</code> (running lesser quantization is like watching tiktok videos for educational purposes) models that can be loaded using <code>mmap</code> &ndash; all the Gemma/Qwen/Muse/Mistral, which is  all you can actually hope for.</p>
+<p>There is another step &ndash; Intel&rsquo;s OpenCL. This is just a meme &ndash; it runs matrix operation on the iGPU, but <em>transferring the data and the results back and forth</em> (like PyTorch does with Cuda).</p>
+<p>For that you also need Intel&rsquo;s compilers, libraries <em>and the /runtime</em> &ndash; the whole fucking stack (<em>level_zero, intel-graphics-compiler, intel-compute-runtime</em> and their dependencies).</p>
+<p>Notice the <em>libOpenCL</em>. and the <em>libiomp5</em>. They do the trick.</p>
+<blockquote>
+<p>lngnmn2@localhost /opt/llama.cpp/build/bin $ ldd libggml-opencl.so.1.3.0
+linux-vdso.so.1 (0x00007f63948d0000)
+libimf.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libimf.so (0x00007f6393e00000)
+libm.so.6 =&gt; /usr/lib64/libm.so.6 (0x00007f639476a000)
+libggml-base.so.1 =&gt; /opt/llama.cpp/build/bin/libggml-base.so.1 (0x00007f63942c5000)
+libOpenCL.so.1 =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libOpenCL.so.1 (0x00007f6394753000)
+libmkl_intel_lp64.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_lp64.so.3 (0x00007f6392c00000)
+libmkl_intel_thread.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_thread.so.3 (0x00007f6390200000)
+libmkl_core.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_core.so.3 (0x00007f638be00000)
+libsvml.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libsvml.so (0x00007f638a400000)
+libirng.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libirng.so (0x00007f6393d0a000)
+libstdc++.so.6 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so.6 (0x00007f638a000000)
+libgcc_s.so.1 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so.1 (0x00007f6394719000)
+libintlc.so.5 =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libintlc.so.5 (0x00007f6392b9d000)
+libiomp5.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libiomp5.so (0x00007f6389a00000)
+libc.so.6 =&gt; /usr/lib64/libc.so.6 (0x00007f6389600000)
+/lib64/ld-linux-x86-64.so.2 (0x00007f63948d2000)
+libdl.so.2 =&gt; /usr/lib64/libdl.so.2 (0x00007f6394712000)
+libpthread.so.0 =&gt; /usr/lib64/libpthread.so.0 (0x00007f639470d000)
+librt.so.1 =&gt; /usr/lib64/librt.so.1 (0x00007f6394708000)</p>
+</blockquote>
+<p>This gives you a solid <code>3x</code> over the CPU (AVX2). This is something, but mostly in dopamine.</p>
+<p>OK, lets get serious and have <em>SYCL</em>.</p>
+<p>Yes, a crappy Arc iGPUs are partially supported &ndash; they can actually run the  <code>f32</code> matrix operations on that meme NPU. The only real ones are <em>/the 5th Gen</em>, which are available only in the <em>3xxH</em> series.</p>
+<p>SYCL is a serious thing &ndash; it is a full compiler stack which actually compiles the code for the NPUs (and Intel&rsquo;s GPUs). The llama&rsquo;s suppot of it is crap, though.</p>
+<blockquote>
+<p>lngnmn2@localhost /opt/llama.cpp/build-sycl/bin $ ldd libggml-sycl.so.1.3.0
+linux-vdso.so.1 (0x00007fadc69c0000)
+libimf.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libimf.so (0x00007fadc0600000)
+libm.so.6 =&gt; /usr/lib64/libm.so.6 (0x00007fadc0ae3000)
+libggml-base.so.1 =&gt; /opt/llama.cpp/build-sycl/bin/libggml-base.so.1 (0x00007fadc04c4000)
+libze_loader.so.1 =&gt; /usr/lib64/libze_loader.so.1 (0x00007fadc03e3000)
+libdnnl.so.3 =&gt; /usr/lib64/libdnnl.so.3 (0x00007fadbca00000)
+libsycl.so.9 =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libsycl.so.9 (0x00007fadbc000000)
+libtbb.so.12 =&gt; /usr/lib64/libtbb.so.12 (0x00007fadc690a000)
+libmkl_sycl_blas.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_blas.so.6 (0x00007fadb7e00000)
+libmkl_intel_ilp64.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_ilp64.so.3 (0x00007fadb6e00000)
+libmkl_intel_thread.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_thread.so.3 (0x00007fadb4400000)
+libmkl_core.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_core.so.3 (0x00007fadb0000000)
+libiomp5.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libiomp5.so (0x00007fadafa00000)
+libmkl_sycl_lapack.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_lapack.so.6 (0x00007fadade00000)
+libmkl_sycl_dft.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_dft.so.6 (0x00007fadab200000)
+libmkl_sycl_sparse.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_sparse.so.6 (0x00007fada7800000)
+libmkl_sycl_rng.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_rng.so.6 (0x00007fada3a00000)
+libmkl_sycl_stats.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_stats.so.6 (0x00007fada2c00000)
+libmkl_sycl_vm.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_vm.so.6 (0x00007fada0400000)
+libmkl_sycl_data_fitting.so.6 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_sycl_data_fitting.so.6 (0x00007fad9fc00000)
+libmkl_intel_lp64.so.3 =&gt; /opt/intel/oneapi/mkl/2026.3/lib/libmkl_intel_lp64.so.3 (0x00007fad9ea00000)
+libsvml.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libsvml.so (0x00007fad9d000000)
+libirng.so =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libirng.so (0x00007fadc02ed000)
+libstdc++.so.6 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so.6 (0x00007fad9cc00000)
+libgcc_s.so.1 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so.1 (0x00007fadc68ce000)
+libintlc.so.5 =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libintlc.so.5 (0x00007fadc028a000)
+libOpenCL.so.1 =&gt; /opt/intel/oneapi/compiler/2026.3/lib/libOpenCL.so.1 (0x00007fadc0acc000)
+libc.so.6 =&gt; /usr/lib64/libc.so.6 (0x00007fad9c800000)
+/lib64/ld-linux-x86-64.so.2 (0x00007fadc69c2000)
+libcblas.so.3 =&gt; /lib64/libcblas.so.3 (0x00007fad9c000000)
+libgomp.so.1 =&gt; /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgomp.so.1 (0x00007fadbc990000)
+libdl.so.2 =&gt; /usr/lib64/libdl.so.2 (0x00007fadc0ac7000)
+libpthread.so.0 =&gt; /usr/lib64/libpthread.so.0 (0x00007fadc0ac2000)
+librt.so.1 =&gt; /usr/lib64/librt.so.1 (0x00007fadc0abd000)</p>
+</blockquote>
+<p>Aaaand wallah, just like that&hellip; but only small crappy models that can be loaded into the RAM. No <code>mmap</code> for (You).</p>
+<p>A 64GB system with 3xxH CPU will be able to run old crappy &ldquo;Qwen-Coder&rdquo; models at reasonable speed. a 192Gb AMD Ryzen AI MAX 4xx&hellip; Ok, there is only one HP laptop on the market.</p>
+<p>Here are some non-bullshit benchmarks (tokens per second, modulo whatever crap an &ldquo;open&rdquo; models will spew out).</p>
+<table>
+	<thead>
+			<tr>
+					<th>model</th>
+					<th>size</th>
+					<th>params</th>
+					<th>backend</th>
+					<th>ngl</th>
+					<th>fa</th>
+					<th>test</th>
+					<th>t/s</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>0</td>
+					<td>0</td>
+					<td>pp512</td>
+					<td>14.66 ± 0.56</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>0</td>
+					<td>0</td>
+					<td>pp2048</td>
+					<td>13.17 ± 0.08</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>0</td>
+					<td>0</td>
+					<td>tg128</td>
+					<td>1.81 ± 0.01</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>0</td>
+					<td>1</td>
+					<td>pp512</td>
+					<td>13.73 ± 0.07</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>0</td>
+					<td>1</td>
+					<td>pp2048</td>
+					<td>13.22 ± 0.01</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>0</td>
+					<td>1</td>
+					<td>tg128</td>
+					<td>1.83 ± 0.01</td>
+			</tr>
+	</tbody>
+</table>
+<p>and then</p>
+<table>
+	<thead>
+			<tr>
+					<th>model</th>
+					<th>size</th>
+					<th>params</th>
+					<th>backend</th>
+					<th>ngl</th>
+					<th>fa</th>
+					<th>test</th>
+					<th>t/s</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>99</td>
+					<td>0</td>
+					<td>pp512</td>
+					<td>47.04 ± 0.01</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>99</td>
+					<td>0</td>
+					<td>pp2048</td>
+					<td>45.48 ± 0.00</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>99</td>
+					<td>0</td>
+					<td>tg128</td>
+					<td>3.44 ± 0.00</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>99</td>
+					<td>1</td>
+					<td>pp512</td>
+					<td>42.57 ± 0.06</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>99</td>
+					<td>1</td>
+					<td>pp2048</td>
+					<td>35.92 ± 0.02</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>OpenCL</td>
+					<td>99</td>
+					<td>1</td>
+					<td>tg128</td>
+					<td>3.15 ± 0.01</td>
+			</tr>
+	</tbody>
+</table>
+<p>and finally</p>
+<table>
+	<thead>
+			<tr>
+					<th>model</th>
+					<th>size</th>
+					<th>params</th>
+					<th>backend</th>
+					<th>ngl</th>
+					<th>fa</th>
+					<th>test</th>
+					<th>t/s</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>SYCL</td>
+					<td>99</td>
+					<td>0</td>
+					<td>pp512</td>
+					<td>156.36 ± 0.11</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>SYCL</td>
+					<td>99</td>
+					<td>0</td>
+					<td>pp2048</td>
+					<td>149.03 ± 2.33</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>SYCL</td>
+					<td>99</td>
+					<td>0</td>
+					<td>tg128</td>
+					<td>2.08 ± 0.00</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>SYCL</td>
+					<td>99</td>
+					<td>1</td>
+					<td>pp512</td>
+					<td>152.91 ± 1.32</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>SYCL</td>
+					<td>99</td>
+					<td>1</td>
+					<td>pp2048</td>
+					<td>134.12 ± 2.13</td>
+			</tr>
+			<tr>
+					<td>gemma4 12B BF16</td>
+					<td>22.18 GiB</td>
+					<td>11.91 B</td>
+					<td>SYCL</td>
+					<td>99</td>
+					<td>1</td>
+					<td>tg128</td>
+					<td>2.07 ± 0.01</td>
+			</tr>
+	</tbody>
+</table>
+<p>And no, <em>Chudie</em>, that financed crappy 16Gb MacBook <strong>PRO</strong> (lol) you are constantly flashing in every single coffeeshop won&rsquo;t do it, and these <code>Q4_0_LMAO</code> quntizations every major producer is making for (You) will only increase your continuous iToddler consumer embarrassment, not even with the <code>libggml-metal.so.1.3.0</code> &ndash; your ReactJS enhanced OS takes half of the RAM.</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://lngnmn2.github.io/tags/fp/">FP</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/ai/">AI</a></li>
+      <li><a href="https://lngnmn2.github.io/tags/llm/">LLM</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://lngnmn2.github.io/">Notes from the digital underground by Lngnmn</a></span> · 
+
+    
+    
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            
+            if (!target) {
+                return;
+            }
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+
+</html>
