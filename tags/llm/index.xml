@@ -6,8 +6,18 @@
     <description>Recent content in LLM on Notes from the digital underground by Lngnmn</description>
     <generator>Hugo</generator>
     <language>en-us</language>
-    <lastBuildDate>Fri, 25 Dec 2026 12:58:49 +0545</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 08:58:26 +0545</lastBuildDate>
     <atom:link href="https://lngnmn2.github.io/tags/llm/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>A Minor Correction</title>
+      <link>https://lngnmn2.github.io/articles/minor-correction/</link>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 +0545</pubDate>
+      <guid>https://lngnmn2.github.io/articles/minor-correction/</guid>
+      <description>&lt;p&gt;&lt;a href=&#34;https://news.ycombinator.com/item?id=51120884&#34;&gt;https://news.ycombinator.com/item?id=51120884&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;The Dimensional interpretation is just a social construct though.&lt;/p&gt;
+&lt;p&gt;Sometimes a row of numbers is just a row of numbers and, more precisely &amp;ndash; an optimization algorithm (the training phase) constructs the representation without any notion of a dimension. It operates at the level of its own representation and the operations defined on it.&lt;/p&gt;
+&lt;p&gt;Notice that this is not an arbitrary statement or an opinion. This is a statement of semantic fact, and all the other interpretations is just a socially constructed bullshitting to gain attention 101.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Open Models, they said</title>
       <link>https://lngnmn2.github.io/articles/the-open-models-meme/</link>
