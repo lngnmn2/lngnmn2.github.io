@@ -137,6 +137,25 @@ font-family: 'Source Code Pro', monospace;
 
 <article class="post-entry"> 
   <header class="entry-header">
+    <h2 class="entry-hint-parent">Grok4 launch video
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>So I watched some. The launch video I mean. Closed the frame when they began that “voice” thing.
+The PhD. level across all subjects is just a meme. I can easily be shown by asking the question that require a beyond memorizing textbooks reasoning.
+I don’t want to “register” for “Grok4”, but here are some example problems which will break the “PhD level” meme.
+A recursive functions in, say, Ocaml, or Scala, without explicitly mentioning the accumulator pattern as the required way to avoid stack overflows on languages which does not do TCO at the compile time. This is very basic stuff, which all “PhDs” have to know. The inner lambda with an extra argument, and the “trampoline” is such a classic pattern that some compliers do it automatically. Again, without mentioning it the model will fail by writing non TCO code .
+In Rust there is a well-known and well-understood simple problem with borrow_mut of some struct as a whole and then trying to compute something with individual fields, within a backward_fn closure in a classic a-la Karpathy micrograd toy engine. The issue is that one has to either use more inderection (for each individual slot which can be potentially updated during backprop), or, as an idiomatic solution, to wrap borrow_mut().val = in setters, which will only live just enough to do an assignment, and to chain these “setters” to implicitly serialize the mutable borrows within any higher-level function. The model will fail to “recognize” such simple issue.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-07-10T00:00:00+05:45'>July 10, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
+  <a class="entry-link" aria-label="post link to Grok4 launch video" href="https://lngnmn2.github.io/articles/grok4-launch-video/"></a>
+</article>
+
+<article class="post-entry"> 
+  <header class="entry-header">
     <h2 class="entry-hint-parent">Illusion Of Intelligence
     </h2>
   </header>
@@ -285,25 +304,6 @@ We should some day know which marketing “genious” came up with this “winni
 <span title='2025-06-19T00:00:00+05:45'>June 19, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
   <a class="entry-link" aria-label="post link to Software In The Era of AI" href="https://lngnmn2.github.io/articles/software-intheeraof-ai/"></a>
 </article>
-
-<article class="post-entry"> 
-  <header class="entry-header">
-    <h2 class="entry-hint-parent">Forecast Bitcoin Future Price
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>DESCRIPTION: Read some Shiller for Christ sake.
-I am so tired. These things, when I suddenly stumble upon them, render me speechless and feel wasted and burned out
-https://www.kaggle.com/code/vanpatangan/forecast-bitcoin-future-price
-This is a Jupyter notebook (an .ipynb), originally developed on Google Colab, where they have all the datasets and the tools to run the notebooks quickly.
-It uses some pre-defined package called Prophet (just imagine!) , which I assume contain some basic “state-of-the-art” statistical inference crap.
-...</p>
-  </div>
-  <footer class="entry-footer">
-
-<span title='2025-06-16T00:00:00+05:45'>June 16, 2025</span>&nbsp;·&nbsp;<span>&amp;lt;lngnmn2@yahoo.com&amp;gt;</span></footer>
-  <a class="entry-link" aria-label="post link to Forecast Bitcoin Future Price" href="https://lngnmn2.github.io/articles/forecast-bitcoin-further-price/"></a>
-</article>
 <footer class="page-footer">
   <nav class="pagination">
     <a class="prev" href="https://lngnmn2.github.io/page/11/">
@@ -316,7 +316,7 @@ It uses some pre-defined package called Prophet (just imagine!) , which I assume
     </main>
     
 <footer class="footer">
-        <span>&copy; 2026 <a href="https://lngnmn2.github.io/">Notes from the digital underground by Lngnmn</a></span> · 
+        <span>&copy; 2027 <a href="https://lngnmn2.github.io/">Notes from the digital underground by Lngnmn</a></span> · 
 
     
     
